@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Flavio Jara L.">
+
+<title>Repaso Prueba 3: Ley de Ampere, Faraday-Lenz y Biot-Savart</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="class_files/libs/clipboard/clipboard.min.js"></script>
+<script src="class_files/libs/quarto-html/quarto.js"></script>
+<script src="class_files/libs/quarto-html/popper.min.js"></script>
+<script src="class_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="class_files/libs/quarto-html/anchor.min.js"></script>
+<link href="class_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="class_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="class_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="class_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="class_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Repaso Prueba 3: Ley de Ampere, Faraday-Lenz y Biot-Savart</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Flavio Jara L. </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="fórmulas" class="level1">
+<h1>Fórmulas</h1>
+<section id="fem-de-una-bobina" class="level2">
+<h2 class="anchored" data-anchor-id="fem-de-una-bobina">Fem de una bobina</h2>
+<div style="text-align:center; width:35%; margin-left: auto; margin-right: auto;">
+<p><img src="./5.png" class="img-fluid"></p>
+</div>
+<p><span class="math display">\[\varepsilon_2 = -N_2 \frac{d\phi_{B_2}}{dt}\]</span> Donde <span class="math inline">\(N_2\)</span> es el numero de bobinas.</p>
+</section>
+<section id="section" class="level2">
+<h2 class="anchored" data-anchor-id="section"></h2>
+<p>Inductancia mutua de los circuitos: <span class="math inline">\(M_{12}\)</span> <span class="math display">\[M_{12}= \frac{\phi_{B_{12}}}{i_1}\]</span> Donde <span class="math inline">\(\phi_{B_{12}}\)</span> es el flujo proveniente del primer cable sobre el segunda.</p>
+<section id="para-bobinas" class="level3">
+<h3 class="anchored" data-anchor-id="para-bobinas">Para bobinas</h3>
+<p><span class="math display">\[M_{12}= \frac{N_2 \cdot \phi_{B_{12}}}{i_1}\]</span> Donde <span class="math inline">\(\phi_{B_{12}}\)</span> es el flujo proveniente de la primera bobina sobre la segunda.</p>
+</section>
+</section>
+<section id="forma-alternativa-de-fem-inducida-en-bobinas" class="level2">
+<h2 class="anchored" data-anchor-id="forma-alternativa-de-fem-inducida-en-bobinas">Forma alternativa de Fem inducida en bobinas</h2>
+<p>Cuando se produce un cambio de corriente en la bobina 1, la fem en la bobina 2 cambia: <span class="math display">\[\varepsilon_2 = - M_{21} \frac{di_1}{dt}\]</span> Y viceversa <span class="math display">\[\varepsilon_1 = - M_{12} \frac{di_2}{dt}\]</span></p>
+</section>
+<section id="auto-inductancia" class="level2">
+<h2 class="anchored" data-anchor-id="auto-inductancia">Auto-inductancia</h2>
+<p>Cuando una corriente empieza a pasar por un cable, se genera una fem en sentido contrario. <span class="math display">\[\varepsilon_L = -L \frac{dI}{dt}\]</span> Donde <span class="math inline">\(L\)</span> es la inductancia de la espira.</p>
+<p><span class="math display">\[L= N \frac{d\phi_B}{dI}\]</span></p>
+<p>O, si no se tiene funciones derivables: <span class="math display">\[L= N \frac{\phi_B}{I}\]</span></p>
+</section>
+<section id="ejercicio-1" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-1">Ejercicio 1</h2>
+<p>Una bobina en forma de solenoide con <span class="math inline">\(25\)</span> espiras de alambre está devanada en forma compacta y alrededor de otra bobina con <span class="math inline">\(300\)</span> espiras. El solenoide interior tiene <span class="math inline">\(25 cm\)</span> de longitud y <span class="math inline">\(2 cm\)</span> de diámetro. En cierto momento, la corriente en el solenoide interior es de <span class="math inline">\(0.120 A\)</span> y aumenta a una tasa de <span class="math inline">\(1.75 \cdot 10^3 A/s\)</span>. Calcule:</p>
+<ul>
+<li><ol type="a">
+<li>El flujo magnético medio a través de cada espira del solenoide interno (Campo magnético de un solenoide: <span class="math inline">\(B = \frac{\mu_o \cdot N \cdot I}{L}\)</span>)</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>La inductancia mutua de los dos solenoides</li>
+</ol></li>
+<li><ol start="3" type="a">
+<li>La fem inducida en el solenoide exterior cambiando la corriente en el solenoide exterior.</li>
+</ol></li>
+</ul>
+</section>
+<section id="a" class="level2">
+<h2 class="anchored" data-anchor-id="a">a)</h2>
+<p><span class="math display">\[B = \frac{\mu_o \cdot N \cdot I}{L}\]</span> <span class="math display">\[B = \frac{4\pi \cdot 10^{-7} (300)(0.12)}{0.25}\]</span> <span class="math display">\[B = 1.81 \cdot 10^{-4} [T]\]</span> Para calcular el flujo del campo magnético, usamos la Ley de Ampere: <span class="math display">\[\phi_B = B \cdot A \cdot \cos{\theta}\]</span> <span class="math display">\[\phi_B = (1.81 \cdot 10^{-4} [T])\pi (0.01 [m])^2\]</span> <span class="math display">\[\phi_B = 5.68 \cdot 10^{-8} [Wb]\]</span></p>
+</section>
+<section id="b" class="level2">
+<h2 class="anchored" data-anchor-id="b">b)</h2>
+<p>Ocupamos la formula para inductancia mutua: <span class="math display">\[M= \frac{N\cdot \phi_{B}}{i_1}\]</span> <span class="math display">\[M= \frac{(25)\cdot (5.68 \cdot 10^{-8})}{0.12}\]</span> <span class="math display">\[M= 1.18 \cdot 10^{-5} [H]\]</span></p>
+</section>
+<section id="c" class="level2">
+<h2 class="anchored" data-anchor-id="c">c)</h2>
+<p>Por último, ocupamos la formula para el fem: <span class="math display">\[\varepsilon = -M \frac{di}{dt}\]</span> <span class="math display">\[\varepsilon = -(1.18 \cdot 10^{-5} [H])(1750 [A/s])\]</span> <span class="math display">\[\varepsilon = -0.0208 [V]\]</span></p>
+</section>
+<section id="ley-de-ampere" class="level2">
+<h2 class="anchored" data-anchor-id="ley-de-ampere">Ley de Ampere</h2>
+<p><span class="math display">\[ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_T\]</span></p>
+<p>Donde <span class="math inline">\(d\vec{l}\)</span> es un vector paralelo al campo mágnetico en cada punto.</p>
+<section id="consecuencia" class="level3">
+<h3 class="anchored" data-anchor-id="consecuencia">Consecuencia</h3>
+<p>Indica que la corriente se puede definir como: <span class="math display">\[ i= \int_S \vec{J} \cdot d\vec{S}\]</span></p>
+<p>Donde <span class="math inline">\(\vec{J}\)</span> es la densidad de corriente y <span class="math inline">\(d\vec{S}\)</span> el diferencial de superficie.</p>
+</section>
+</section>
+<section id="ejercicio-2" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-2">Ejercicio 2</h2>
+<p>La figura muestra la sección transversal de un cable coaxial, de radios <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> y <span class="math inline">\(c\)</span>. En los conductores existen corrientes <span class="math inline">\(i\)</span>, iguales distribuidas uniformemente, aunque la exterior tiene sentido contrario.</p>
+<div style="text-align:center; width:25%; margin-left: auto; margin-right: auto;">
+<p><img src="./1.png" class="img-fluid"></p>
+</div>
+<ul>
+<li>Deduzca expresiones para <span class="math inline">\(B(r)\)</span> en <span class="math inline">\([r&lt;c]\)</span>, en <span class="math inline">\([c&lt;r&lt;b]\)</span>, en <span class="math inline">\([b&lt;r&lt;a]\)</span> y en <span class="math inline">\([r&gt;a]\)</span>.</li>
+</ul>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1"></h2>
+<p>Primero, tendriamos que separar el ejercicio en cuatro partes, una para cada sección.</p>
+<p><span class="math inline">\(1: r&lt;c \hspace{2 em} 2: c \leq r \leq b \hspace{2 em} 3: b \leq r \leq a \hspace{2em} 4:a &lt; r\)</span></p>
+<div style="text-align:center; width:45%; margin-left: auto; margin-right: auto;">
+<p><img src="./2.png" class="img-fluid"></p>
+</div>
+</section>
+<section id="primera-sección" class="level2">
+<h2 class="anchored" data-anchor-id="primera-sección">Primera sección</h2>
+<div style="text-align:center; width:25%; margin-left: auto; margin-right: auto;">
+<p><img src="./primera.png" class="img-fluid"></p>
+</div>
+<p><span class="math display">\[ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_1\]</span> <span class="math inline">\(d\vec{l}\)</span> es paralelo al campo, por lo que se puede escribir de esta forma: <span class="math display">\[ \int B \cdot dl=\mu_0 I_1\]</span></p>
+</section>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2"></h2>
+<p>Podemos sacar la <span class="math inline">\(B\)</span> fuera de la integral: <span class="math display">\[  B \int dl=\mu_0 I_1\]</span> <span class="math display">\[  B l=\mu_0 I_1\]</span> Recordemos que <span class="math inline">\(l\)</span> es el perimetro del cable.</p>
+<p><span class="math display">\[  B \cdot 2\pi r=\mu_0 I_1\]</span> <span class="math display">\[  B =\frac{\mu_0 I_1}{2\pi r}\]</span></p>
+</section>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3"></h2>
+<p>Ahora, necesitamos definir <span class="math inline">\(I_1\)</span>, por lo que podemos utilizar esta relación de proporcionalidad anteriormente explicada. <span class="math display">\[\frac{I_T}{\pi C^2}=\frac{I_1}{\pi r^2}\]</span> Despejando <span class="math inline">\(I_1\)</span>: <span class="math display">\[I_1=\frac{I_T \cdot r^2}{ C^2}\]</span></p>
+</section>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4"></h2>
+<p>Por último, reemplazando en la definición de <span class="math inline">\(B\)</span>: <span class="math display">\[  B =\frac{\mu_0 I_T r^2}{2\pi C^2r}\]</span> <span class="math display">\[  B =\frac{\mu_0 I_T r}{2\pi C^2}\]</span></p>
+</section>
+<section id="segunda-sección" class="level2">
+<h2 class="anchored" data-anchor-id="segunda-sección">Segunda sección</h2>
+<div style="text-align:center; width:25%; margin-left: auto; margin-right: auto;">
+<p><img src="./segunda.png" class="img-fluid"></p>
+</div>
+<p>Exactamente igual que la sección anterior, pero sin definir <span class="math inline">\(I_1\)</span>: <span class="math display">\[ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_T\]</span> <span class="math display">\[ \int B \cdot dl=\mu_0 I_T\]</span></p>
+</section>
+<section id="section-5" class="level2">
+<h2 class="anchored" data-anchor-id="section-5"></h2>
+<p><span class="math display">\[  B \int dl=\mu_0 I_T\]</span> <span class="math display">\[  B l=\mu_0 I_T\]</span> <span class="math display">\[  B \cdot 2\pi r=\mu_0 I_T\]</span> <span class="math display">\[  B =\frac{\mu_0 I_T}{2\pi r}\]</span></p>
+</section>
+<section id="tercera-sección" class="level2">
+<h2 class="anchored" data-anchor-id="tercera-sección">Tercera sección</h2>
+<div style="text-align:center; width:25%; margin-left: auto; margin-right: auto;">
+<p><img src="./tercera.png" class="img-fluid"></p>
+</div>
+<p>El inicio es igual que las dos secciones anteriores: <span class="math display">\[ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_3\]</span> <span class="math display">\[ \int B \cdot dl=\mu_0 I_3\]</span></p>
+</section>
+<section id="section-6" class="level2">
+<h2 class="anchored" data-anchor-id="section-6"></h2>
+<p><span class="math display">\[  B \int dl=\mu_0 I_3\]</span> <span class="math display">\[  B l=\mu_0 I_3\]</span> <span class="math display">\[  B \cdot 2\pi r=\mu_0 I_3\]</span> <span class="math display">\[  B =\frac{\mu_0 I_3}{2\pi r}\]</span></p>
+<p>Pero, tenemos que definir ahora <span class="math inline">\(I_3\)</span>, que sería la suma de la corriente del conductor interno menos el externo:</p>
+<p><span class="math display">\[I_3= I_T - I_{3a}\]</span></p>
+</section>
+<section id="section-7" class="level2">
+<h2 class="anchored" data-anchor-id="section-7"></h2>
+<p>Para esto, podemos usar nuevamente la relación de proporcionalidad: <span class="math display">\[\frac{I_T}{\pi (a^2 - b^2)}=\frac{I_{3a}}{\pi (r^2 - b^2)}\]</span></p>
+<div style="text-align:center; width:25%; margin-left: auto; margin-right: auto;">
+<p><img src="./tercera.png" class="img-fluid"></p>
+</div>
+<p><span class="math display">\[I_{3a}=\frac{I_T \cdot \pi (r^2 - b^2)}{\pi (a^2 - b^2)}\]</span></p>
+</section>
+<section id="section-8" class="level2">
+<h2 class="anchored" data-anchor-id="section-8"></h2>
+<p><span class="math display">\[I_{3a}=\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}\]</span> Reemplazando: <span class="math display">\[I_3= I_T - I_{3a}\]</span> <span class="math display">\[I_3= I_T -\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}\]</span> Y simplificando: <span class="math display">\[I_3= \frac{I_T \cdot  (a^2 - b^2)}{ (a^2 - b^2)}-\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}\]</span></p>
+<p><span class="math display">\[I_3= \frac{I_T \cdot  (a^2 - r^2)}{ (a^2 - b^2)}\]</span></p>
+</section>
+<section id="section-9" class="level2">
+<h2 class="anchored" data-anchor-id="section-9"></h2>
+<p>Por lo que, reemplazando: <span class="math display">\[  B =\frac{\mu_0 I_3}{2\pi r}\]</span> <span class="math display">\[  B =\frac{\mu_0 \frac{I_T \cdot  (a^2 - r^2)}{ (a^2 - b^2)}}{2\pi r}\]</span> <span class="math display">\[  B =\mu_0 \frac{I_T \cdot  (a^2 - r^2)}{2\pi r (a^2 - b^2)}\]</span></p>
+</section>
+<section id="cuarta-sección" class="level2">
+<h2 class="anchored" data-anchor-id="cuarta-sección">Cuarta sección</h2>
+<p>No hay necesidad de hacer cálculos, las corrientes son iguales pero en sentido contrario, por lo que se cancelan. Al no haber corriente, no hay campo magnético.</p>
+</section>
+<section id="ejercicio-3" class="level2">
+<h2 class="anchored" data-anchor-id="ejercicio-3">Ejercicio 3</h2>
+<p>Una barra conductora vertical que se desliza horizontalmente hacia la derecha con velocidad <span class="math inline">\(v= 2.3 \frac{m}{s}\)</span> sobre dos barras conductoras que forman un ángulo de <span class="math inline">\(\alpha = 60 \degree\)</span>. Hay un campo mágnetico uniforme constante <span class="math inline">\(B = 0.5 T\)</span> cuyo sentido es hacia afuera de la pantalla. Si en el instante inicial <span class="math inline">\(t=0\)</span> la barra se encuentra en el vértice izquierdo del circuito, calcule:</p>
+<div style="text-align:center; width:55%; margin-left: auto; margin-right: auto;">
+<p><img src="./3.png" class="img-fluid"></p>
+</div>
+</section>
+<section id="calcule" class="level2">
+<h2 class="anchored" data-anchor-id="calcule">Calcule</h2>
+<ul>
+<li><ol type="a">
+<li>La fuerza electromotriz inducida en el circuito en el instante de tiempo <span class="math inline">\(t= 15s\)</span>.</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Calcule la corriente eléctrica que circula por el circuito en el instante <span class="math inline">\(t= 15s\)</span>, si la resistencia eléctrica es <span class="math inline">\(5\Omega\)</span>.</li>
+</ol></li>
+</ul>
+</section>
+<section id="a-1" class="level2">
+<h2 class="anchored" data-anchor-id="a-1">a)</h2>
+<p>Para esto, hay que usar la ley de Faraday y la definición de Flujo magnético.</p>
+<section id="flujo-del-campo-magnético" class="level4">
+<h4 class="anchored" data-anchor-id="flujo-del-campo-magnético">Flujo del campo magnético</h4>
+<p><span class="math display">\[\phi_B = BA\cos{(\theta)}\]</span></p>
+</section>
+<section id="ley-de-faraday" class="level4">
+<h4 class="anchored" data-anchor-id="ley-de-faraday">Ley de Faraday</h4>
+<p><span class="math display">\[\varepsilon= -\frac{d\phi_{B}}{dt}\]</span></p>
+<p>Ya tenemos la magnitud del campo mágnetico, por lo que debemos definir el área, pero surge un problema, el área cambia con el tiempo.</p>
+</section>
+</section>
+<section id="section-10" class="level2">
+<h2 class="anchored" data-anchor-id="section-10"></h2>
+<p>De todas formas, podemos definir el área inicial como el área del triangulo:</p>
+<div style="text-align:center; width:95%; margin-left: auto; margin-right: auto; display: flex; flex-direction: row;">
+<p><img src="./6.png" class="img-fluid"></p>
+<p><img src="./7.png" class="img-fluid"></p>
+</div>
+<p><span class="math display">\[A= \frac{a\cdot h}{2}\]</span></p>
+</section>
+<section id="section-11" class="level2">
+<h2 class="anchored" data-anchor-id="section-11"></h2>
+<p>Idealmente deberiamos expresar el crecimiento del area como una función en base a una variable, en este caso elegiremos <span class="math inline">\(a\)</span>.</p>
+<p>La longitud <span class="math inline">\(a\)</span> crece a la misma velocidad que la vara que se está moviendo. <span class="math display">\[\frac{da}{dt}= v\]</span></p>
+<p>Ahora podriamos definir <span class="math inline">\(h\)</span> en base a <span class="math inline">\(a\)</span>, podemos hacer eso con la tangente: <span class="math display">\[\tan{(\alpha)}= \frac{h}{a}\]</span> <span class="math display">\[ h = a\tan{(\alpha)}\]</span></p>
+<p>Reemplazando en la definición de área: <span class="math display">\[A= \frac{a^2 \tan{(\alpha)}}{2}\]</span></p>
+</section>
+<section id="section-12" class="level2">
+<h2 class="anchored" data-anchor-id="section-12"></h2>
+<p>Ahora podemos usar esta nueva función evaluada en el angulo.</p>
+<p><span class="math display">\[\phi_B = B\left( \frac{a^2 \tan{(60 \degree)}}{2}\right)\cos{(\theta)}\]</span> El vector campo magnético y el de superficie son paralelos. <span class="math display">\[\phi_B = B\left( \frac{a^2 \tan{(60 \degree)}}{2}\right)\]</span> <span class="math display">\[\phi_B = \frac{Ba^2 \sqrt{3}}{2}\]</span> Ahora hay que derivar <span class="math display">\[\frac{d(\phi_B)}{dt} = \frac{d \left (\frac{Ba^2 \sqrt{3}}{2}\right)}{dt}\]</span></p>
+</section>
+<section id="section-13" class="level2">
+<h2 class="anchored" data-anchor-id="section-13"></h2>
+<p><span class="math display">\[\frac{d(\phi_B)}{dt} = - \frac{\frac{B\sqrt{3}}{2}d \left (a^2 \right)}{dt}\]</span> <span class="math display">\[\frac{d(\phi_B)}{dt} = - \frac{\frac{B\sqrt{3}}{2}d \left (a^2 \right)}{dt}\]</span> <span class="math display">\[\frac{d(\phi_B)}{dt} = - \frac{2aB\sqrt{3}}{2} \frac{da}{dt}\]</span></p>
+<p>Recordemos que <span class="math inline">\(\frac{da}{dt}=v\)</span>. <span class="math display">\[\frac{d(\phi_B)}{dt} = - aBv\sqrt{3} \]</span> Como tal, no podemos evaluar esto en <span class="math inline">\(t=15\)</span>, por lo que tenemos que reescribir respecto a <span class="math inline">\(t\)</span>.</p>
+</section>
+<section id="section-14" class="level2">
+<h2 class="anchored" data-anchor-id="section-14"></h2>
+<p>La longitud <span class="math inline">\(a\)</span> sería simplemente: <span class="math display">\[a=vt\]</span> Reemplazando: <span class="math display">\[\frac{d(\phi_B)}{dt} = - (vt)Bv\sqrt{3} \]</span> <span class="math display">\[\varepsilon= - tBv^2\sqrt{3} \]</span> Evaluando en los datos dados: <span class="math display">\[\varepsilon= - (15s)(0.5 T)(2.3 m/s)^2\sqrt{3} \]</span> <span class="math display">\[\varepsilon= - 68.72 V\]</span></p>
+</section>
+<section id="b-1" class="level2">
+<h2 class="anchored" data-anchor-id="b-1">b)</h2>
+<p>Dado que el instante es el mismo (<span class="math inline">\(t=15s\)</span>) y nos dan la resistencia <span class="math inline">\(R = 5\Omega\)</span>, podemos usar la Ley de Ohm.</p>
+<p><span class="math display">\[I = \frac{\varepsilon}{R}\]</span> <span class="math display">\[I = \frac{68.72 V}{5 \Omega}\]</span> <span class="math display">\[I = 13.74 [A]\]</span></p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

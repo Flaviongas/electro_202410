@@ -1,0 +1,188 @@
+---
+title: "Resistividad y Conductividad Eléctrica, Densidad de Corriente"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+## ¿Qué es la resistividad eléctrica?
+Mientras que la resistencia es la oposición que presenta un material al paso de las cargas eléctricas (I), la resistividad es una constante que depende del material.
+
+$$R = \rho \frac{l}{A}$$
+$$ \rho =\frac{RA}{l}$$
+
+Se mide en $\Omega m$
+
+[Simulación](https://phet.colorado.edu/sims/html/resistance-in-a-wire/latest/resistance-in-a-wire_all.html?locale=es)
+
+## Tabla de resistividad
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./1.png)
+:::
+
+## Ejemplo trivial
+Determine la resistencia de $2400$ cm de alambre de cobre que posee un radio de $25$ cm.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.jpg)
+:::
+
+##
+
+$$R = \rho \frac{l}{A}$$
+$$R = 1.7 \cdot 10^{-8} \frac{24}{\pi(0.25m)^2}$$
+$$R = 2.077 \cdot 10^{-6}$$
+
+## Ejercicio 1
+Un alambre que posee una resistencia $R = 6 \Omega$, se estira hasta que llega a una longitud 3 veces mayor a su longitud original. Encontrar la resistencia del alambre más largo, suponiendo que la resistividad y la densidad del material n ocambian durante el proceso de estirado.
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./4.png)
+:::
+
+##
+Recordemos como se calcula la resistencia dada la resistividad.
+
+$$R = \rho \frac{l}{A}$$
+
+Expresemos el antes y el después usando esta misma expresión:
+$$R_o = \rho_o \frac{l_o}{A_o} \hspace{1cm}R_f = \rho_f \frac{l_f}{A_f}$$
+Recordemos que la longitud final es $3$ veces la inicial y que la resistividad es constante:
+$$R_o = \rho_o \frac{l_o}{A_o} \hspace{1cm}R_f = \rho_0 \frac{3l_0}{A_f}$$
+
+# ¿Cómo varia el área de un estado al otro?
+
+##
+Se dice que la densidad es constante:
+$$d_0 = d_f$$
+$$\frac{m_0}{V_0}= \frac{m_f}{V_f}$$
+La masa no cambia, porque la vara es simplemente estirada:
+$$\frac{m}{V_0}= \frac{m}{V_f}$$
+$$\frac{1}{V_0}= \frac{1}{V_f}$$
+$$V_0= V_f$$
+
+##
+Dado que los volumenes son iguales, eso implica que:
+$$A_0 \cdot l_0 =A_f \cdot l_f $$
+$$A_0 \cdot l_0 =A_f \cdot 3l_0 $$
+$$A_0 =3A_f $$
+
+Finalmente tenemos una expresiíon para el area final:
+$$A_f =\frac{A_0}{3} $$
+
+##
+Reemplazando:
+$$R_o = \rho_o \frac{l_o}{A_o} \hspace{1cm}R_f = \rho_0 \dfrac{3l_0}{\dfrac{A_0}{3}}$$
+
+$$R_o = \rho_o \frac{l_o}{A_o} \hspace{1cm}R_f = \rho_0 \dfrac{9l_0}{A_0}$$
+$$R_o = \rho_o \frac{l_o}{A_o} \hspace{1cm}\frac{R_f}{9} = \rho_0 \dfrac{l_0}{A_0}$$
+$$R_o = \frac{R_f}{9} $$
+$$R_f = 9R_0$$
+$$R_f = 9R_0$$
+
+## Finalmente
+Reemplazamos la resistencia original:
+$$R_f = 9(6)$$
+$$R_f = 54$$
+
+
+## Resistividad y su relación con la temperatura
+La resistividad varia con la temperatura:
+$$ \rho = \rho_0 (1+ \propto \Delta T\degree)$$
+
+Donde $\rho_0$ es la resistividad inicial, $\propto$ el coeficiente de Dilatación Lineal y $\Delta T\degree$ la variación de temperatura.
+
+
+## Ejercicio 2
+Un alambre de $3m$ de longitud y $0.45mm^2$ de sección transversal tiene una resistencia de $41 \Omega$ a $20\degree$.
+
+Si $R$ aumenta a $41.4 \Omega$ a $29\degree$: ¿Cuál es su coeficiente de dilatación?
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./3.png)
+:::
+
+## 
+Para conseguir el coeficiente, tendriamos que despejarlo de la ecuación.
+
+Podríamos calcular ambos coeficientes y despejar, pero si reemplazamos la definición:
+
+$$ R\frac{A}{l} = R_0 \frac{A}{l} (1+ \propto \Delta T\degree)$$
+$$ R= R_0  (1+ \propto \Delta T\degree)$$
+$$ \frac{R}{R_0}=   1+ \propto \Delta T\degree$$
+$$ \frac{R}{R_0}-1= \propto \Delta T\degree$$
+
+##
+
+$$ \frac{41.4}{41}-1= \propto (29\degree - 20 \degree)$$
+$$ 1.009-1= \propto (9\degree)$$
+$$ \frac{0.009}{9}= \propto $$
+$$ \propto = 0.00108 $$
+$$ \propto = 1.08 \cdot 10^{-3} \left[\frac{1}{\degree C}\right]$$
+
+## Conductividad Eléctrica
+Se define como la inversa de la resistividad.
+
+$$\sigma = \frac{1}{\rho}$$
+
+Y se mide en $\dfrac{S}{m}$ (Siemens/metro).
+
+## Densidad de Corriente
+Es una magnitud vectorial y carácteristica de un punto de un conductor, no todo el conductor. Se representa con la letra $j$.
+
+Si la corriente se distribuye uniformemente, se puede calcular así:
+ $$j = \frac{i}{A}$$
+
+Cuando no es uniforme, se debe integrar la corriente para poder calcular fielmente el resultado:
+$$ I = \iint_A \vec{J} \cdot d\vec{a}$$
+
+Se mide en Amperes por metro cuadrado $\left[\dfrac{A}{m^2}\right]$
+
+## 
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+
+## Ejemplo trivial
+¿Cúal es la densidad de corriente en un alambre de aluminio con un radio de $2mm$ que lleva una corriente de $3mA$?
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./6.png)
+:::
+
+##
+
+ $$j = \frac{i}{A}$$
+ $$j = \frac{3 \cdot 10^{-3}}{\pi \cdot (2 \cdot 10^{-3})^2}$$
+ $$j = \frac{3 \cdot 10^{-3}}{\pi \cdot 4 \cdot 10^{-6}}$$
+ $$j = 0.238 \cdot10^{3}$$
+ $$j = 238 [A]$$
+
+## Ejercicio 3
+
+Una corriente de $5$ Amperes corre a través de un alambre de cobre de diametro $2.05$ mm. El cobre tiene $8.5 \cdot 10^{28}$ electrones por metro cúbico.
+
+- ¿Cuántos electrones pasan por la bombilla cada segundo?
+- ¿Cuál es la densidad de corriente en el alambre?
+
+## ¿Cuántos electrones pasan por la bombilla cada segundo?
+Recordemos la definición de corriente: $$ I = \frac{Q}{t}$$
+Nos piden los electrones:$$ Q = I \cdot t$$
+Si reemplazamos aquí, nos da el resultado en $C$, pero necesitamos el numero de electrones.
+$$ Q = (5 A) \cdot (1s) = 5 C$$
+
+##
+Para transformar a $e$, usamos el siguiente factor de conversión:
+$$ Q = 5 C \cdot \frac{1 e}{1.6 \cdot 10^{-19} [C]} $$
+$$ Q = 3.12 \cdot 10^{19} e$$
+
+## ¿Cuál es la densidad de corriente en el alambre?
+$$ J = \frac{I}{A}$$
+$$ J = \frac{5 [A]}{\pi (0.00103m)^2}$$
+$$ J = 1.5 \cdot 10^6 \left[ \frac{A}{m^2}\right ]$$
+
+# Gracias por su atención
+
+

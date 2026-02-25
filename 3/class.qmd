@@ -1,0 +1,229 @@
+---
+title: "Potencial Eléctrico y Capacitores"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+## ¿Qué es el Potencial Eléctrico?
+Para cargas puntuales se calcula de la siguiente forma:
+$$V = k\frac{q}{r}$$ en cambio para distribuciones continuas: $$V = \int\frac{kdq}{r´}$$
+
+## Formas de obtener el Potencial
+
+#### Cuando se conoce la distribucion de densidad
+
+
+
+#### Cuando se conoce el campo eléctrico
+Se puede obtener el potencial eléctrico cuando ya se tiene el campo eléctrico (Ley de Gauss).
+
+## Ejercicio 1
+
+Determinar el potencial eléctrico resultante en el centro de un cuadrqado de lado 6m en el cual se disponen 4 cargas en sus vértices, tal como se muestra en la figura:
+
+$Q_1 = 5 \cdot 10^{-6} [C] \hspace{3 cm} Q_2 = -4 \cdot 10^{-6} [C]$
+
+$Q_3 = -9 \cdot 10^{-6} [C] \hspace{3cm} Q_4 = 2 \cdot 10^{-6} [C]$
+
+::: {style="text-align:center; width:80%; margin-left: auto; margin-right: auto;"}
+![](./square.png)
+:::
+
+## Desarrollo
+Para calcular el potencial eléctrico se utiliza la formula: $$ V = K \frac{Q}{r}$$
+Dado que son 4 cargas, sería: $$ V_T = V_1 + V_2 + V_3 + V_4$$
+$$V_T = K\frac{Q_1}{r_1} +K\frac{Q_2}{r_2} +K\frac{Q_3}{r_3} +K\frac{Q_4}{r_4}$$
+$$V_T = K\left[\frac{Q_1}{r_1} +\frac{Q_2}{r_2} +\frac{Q_3}{r_3} +\frac{Q_4}{r_4}\right]$$
+
+##
+Analizemos los radios
+
+::: {style="text-align:center; width:80%; margin-left: auto; margin-right: auto;"}
+![](./square_radius.png)
+:::
+
+Están todos a la misma distancia, por lo que son todos iguales: $$r_1=r_2=r_3=r_4$$
+
+Al reemplazar:
+$$V_T = \frac{K}{r}[Q_1 + Q_2 + Q_3 + Q_4]$$
+
+### ¿Cómo calculamos el radio?
+
+## 
+
+$$r= \frac{\sqrt{2L^2}}{2}$$
+
+Al reemplazar:
+$$V_T = \dfrac{K}{\dfrac{\sqrt{2L^2}}{2}}[Q_1 + Q_2 + Q_3 + Q_4]$$
+$$V_T = \dfrac{2K}{\sqrt{2}L}[Q_1 + Q_2 + Q_3 + Q_4]$$
+$$V_T = \dfrac{\sqrt{2}K}{L}[Q_1 + Q_2 + Q_3 + Q_4]$$
+$$V_T = \dfrac{\sqrt{2}K}{L}[Q_1 + Q_2 + Q_3 + Q_4]$$
+
+##
+
+$$V_T = \dfrac{\sqrt{2}(9 \cdot 10^9 )}{6}[5 -4 -9+2](10^{-6})$$
+$$V_T = \dfrac{\sqrt{2}(9 \cdot 10^3 )}{6}[-6]$$
+$$V_T = -\sqrt{2}(9 \cdot 10^3 )$$
+$$V_T = -127727 \hspace{0.5em}[V]$$
+
+
+
+## Ejercicio 2
+
+Dado un disco de espesor despreciable, radio $R$ y uniformemente cargado con densidad de carga superficial $\sigma$. Calcular el potencial eléctrico generado en un punto que está sobre el eje del disco a una distancia $b$ como se muestra en la figura.
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./disk.png)
+:::
+
+## Desarrollo
+
+Esta es una distribución de carga continua, por lo que se ocupa la versión integral del potencial. $$V = \int\frac{kdq}{r´}$$
+
+Donde $dq$ sería igual a: $$\sigma = \frac{Q}{A} = \frac{dq}{dA}$$
+$$dq= \sigma dA$$
+
+### ¿Como medimos el radio?
+
+## 
+
+Se puede calcular creando un triángulo rectángulo para cada diferencial de carga.
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./radius_disk.png)
+:::
+
+$$ r´ = \sqrt{b^2 + r^2}$$
+$$V = \int \frac{\sigma dA}{\sqrt{b^2 + r^2}}$$
+
+### ¿Cómo definimos $dA$?
+
+##
+Definimos el diferencial de área: $$dA = 2\pi r dr$$
+$$V = \int_0^R \frac{\sigma 2 \pi r dr}{\sqrt{b^2 + r^2}}$$
+
+### ¿Cómo resolvemos esta integral?
+
+## Sustitución
+$$ u = b^2 + r^2$$
+$$ du = 2r dr$$
+$$ dr = \frac{du}{2r}$$
+Por lo que la integral quedaría así:
+$$\int_0^R \frac{\sigma \pi du}{\sqrt{u}}$$
+$$\sigma \pi \int_0^R \frac{du}{\sqrt{u}}$$
+
+##
+
+$$\sigma \pi \int_0^R u^{-\frac{1}{2}}du$$
+$$\sigma \pi \dfrac{u^{\frac{1}{2}}}{\dfrac{1}{2}} \Bigg \vert^R_0 $$
+$$\sigma \pi 2u^{\frac{1}{2}}\Bigg \vert^R_0 $$
+$$2\sigma \pi (b^2 + r^2)^{\frac{1}{2}}\Bigg \vert^R_0 $$
+$$V= 2\sigma \pi \left[(b^2 + R^2)^{\frac{1}{2}} - b\right]$$
+
+## Capacitores
+
+Un capacitor o condensador eléctrico es un dispositivo que almacena energía eléctrica acumulando carga eléctrica en 2 superficies muy cercanas que están aisladas.
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./Capacitor_schematic_with_dielectric.svg.png)
+:::
+
+
+## Configuraciones
+
+### En serie
+
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./Capacitors_in_series.svg.png)
+:::
+
+### En paralelo
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./Capacitors_in_parallel.svg.png)
+:::
+
+## ¿Cómo sumar capacitores?
+
+Si están en serie: $$\frac{1}{C_T}=\frac{1}{C_1}+\frac{1}{C_2}+ ... + \frac{1}{C_n}$$
+
+Si están en paralelo: $$C_T = C_1 + C_2 + ... + C_n$$
+
+## Ejercicio 3
+En el circuito mostrado $C = 4\mu F$. Calcular la capacitancia total entre los puntos A y B.
+
+::: {style="text-align:center; width:90%; margin-left: auto; margin-right: auto;"}
+![](./exercise_circuit1.png)
+:::
+
+##
+
+$$ \frac{1}{C_1} =\frac{3}{4\mu F}$$
+$$ C_1 =\frac{4\mu F}{3}$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./simplified_1.png)
+:::
+
+##
+
+$$C_2 = C + C + C_1$$
+
+$$ C_2 =4\mu F + 4\mu F + \frac{4\mu F}{3}$$
+$$ C_2 =\frac{28\mu F}{3}$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./super_simplified_1.png)
+:::
+
+$$\frac{1}{C_T} = \frac{1}{C} +\frac{1}{C_2} $$
+$$\frac{1}{C_T} = \frac{1}{4\mu F} +\frac{3}{28 \mu F} $$
+$$\frac{1}{C_T} = \frac{7}{28\mu F} +\frac{3}{28 \mu F} $$
+
+##
+
+
+$$\frac{1}{C_T} = \frac{10}{28\mu F}$$
+$$\frac{1}{C_T} = \frac{5}{14\mu F}$$
+$$C_T = \frac{14 \mu F}{5}$$
+
+## Ejercicio 4
+Considere el circuito mostrado en la figura y determine la capacitancia equivalente del circuito.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./exercise_circuit2.png)
+:::
+
+##
+
+$$\frac{1}{C_{34}} = \frac{1}{3}+\frac{1}{6}$$
+$$\frac{1}{C_{34}} = \frac{1}{2}+\frac{1}{6}$$
+$$C_{34} = 2$$
+
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./2_simplified_1.png)
+:::
+
+## 
+
+$$C_{25}= C_2 + C_{34} + C_5 $$
+$$C_{25}= 2 + 2 + 4$$
+$$C_{25}= 8$$
+
+
+::: {style="text-align:center; width:80%; margin-left: auto; margin-right: auto;"}
+![](./exercise_circuit3.png)
+:::
+
+## 
+
+$$\frac{1}{C_{T}} = \frac{1}{C_1}+\frac{1}{C_{25}}$$
+$$\frac{1}{C_{T}} = \frac{1}{3}+\frac{1}{8}$$
+$$\frac{1}{C_{T}} = \frac{8}{24}+\frac{3}{24}$$
+$$\frac{1}{C_{T}} = \frac{11}{24}$$
+$$C_{T} = \frac{24}{11} \mu F$$
+
+# Gracias por su atención

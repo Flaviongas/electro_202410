@@ -1,0 +1,262 @@
+---
+title: "Repaso Kirchhoff y resistencias"
+author: "Flavio Jara L."
+format:
+  html
+---
+## Densidad de carga
+La densidad de carga se define como la relación de flujo de carga por área transversal unitaria.
+
+Depende de la geometría, se puede tener Densidad de carga:
+
+- Lineal $\rho_L \left[\dfrac{C}{m}\right]$
+- Superficial $\rho_S \left[\dfrac{C}{m^2}\right]$
+- Volumétrica $\rho_V \left[\dfrac{C}{m^3}\right]$
+
+
+
+### Ley de Ampere
+Indica que la corriente se puede definir como:
+$$ i= \iint_S \vec{J} \cdot d\vec{S}$$
+
+Donde $\vec{J}$ es la densidad de corriente y $d\vec{S}$ el diferencial de superficie.
+
+## Ejercicio 1
+Un haz de electrones de sección transversal circular de $10mm$ de diámetro en un tubo de rayos catódicos (TRC), tiene una corriente medida de 5 $\mu A$ y una velocidad promedio conocida de electrones de $10^6 \left[\frac{m}{s}\right]$. Calcular la densidad de corriente y carga.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./cable-transformed.png)
+:::
+
+##
+Dado que estamos midiendo un área transversal, podemos definir $d\vec{S}$ así: $$d\vec{S}= \vec{a_z} ds$$
+
+También, ya que el flujo de electrones es unidireccional, podemos definir $J$:
+$$J=J_z \vec{a_z}$$
+
+Por lo que la Ley de Ampere quedaría tal que así:
+$$ i= \iint_S J_z \vec{a_z} \cdot \vec{a_z}ds$$
+La densidad es constante, por lo que podemos sacarla de la integral:
+$$ i=J_z \iint_S  \vec{a_z} \cdot \vec{a_z}ds$$
+Entonces la integral se vuelve tan solo la superficie:
+$$ i=J_z \cdot A$$
+
+##
+Ya que queremos calcular la densidad, despejemosla:
+$$ J_z= \frac{i}{A}$$
+$$ J_z= \frac{i}{\pi r^2}$$
+
+Y reemplazamos:
+$$ J_z= \frac{5\cdot 10 ^{-6} [A]}{\pi (0.005m)^2}$$
+$$ J_z= 0.0636 \left[\frac{A}{m^2}\right]$$
+
+Ahora para calcular la densidad de carga (volumétrica porque es un tubo tridimensional). No tenemos la carga o el volumen, pero jugando con las unidades podemos conseguir:
+$$\rho_V = \frac{J}{v}$$
+
+##
+Lo cual nos dejaría con unidades de Coulomb sobre metros cúbicos. Reemplazando:
+$$\rho_V = \frac{0.0636 \left[\dfrac{A}{m^2}\right]}{10^6 \left[\dfrac{m}{s}\right]}$$
+$$\rho_V =0.0636  \left[\dfrac{\mu C}{m^3}\right]$$
+$$\rho_V =63.6  \left[\dfrac{nC}{m^3}\right]$$
+
+
+## Ejercicio 2
+Dada esta configuración de resistencias y fuentes, encontrar las corrientes en cada malla.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./1.png)
+:::
+
+##
+### Establescamos unos sentidos para las corrientes
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+Calculemos las ecuaciones que representan las mallas:
+
+$$ M_1: 10 [V] -2I_1 - 2I_1 + 2I_2 = 0 $$
+Realizando la sustitución habitual: 
+$$x=I_1\hspace{1cm}y=I_2\hspace{1cm}z=I_3$$
+En este caso $I_3$ NO es la suma de $I_1 + I_2$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+$$ M_1: 10 -2x - 2x + 2y = 0 $$
+$$ M_1: 10 -4x + 2y = 0 $$
+$$ M_1: 10 =4x - 2y  $$
+$$ M_1: 4x - 2y  =10$$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+$$ M_2: 2x - 2y -3y -y +z = 0 $$
+$$ M_2: 2x - 6y +z = 0 $$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+$$ M_3: y - z -z -6 = 0 $$
+$$ M_3: y -2z -6 = 0 $$
+$$ M_3:-6 = 2z-y $$
+$$ M_3:  2z-y =-6 $$
+
+## Para resumir
+$$ M_1: 4x - 2y  =10$$
+$$ M_2: 2x - 6y +z = 0 $$
+$$ M_3:  2z-y =-6 $$
+
+Podemos despejar $y$ de $M_3$
+$$y= 2z + 6$$
+Y reemplazar en $M2$:
+
+$$ M_2: 2x - 6(2z+6) +z = 0 $$
+$$ M_2: 2x - 12z-36 +z = 0 $$
+$$ M_2: 2x - 11z= 36 $$
+
+
+##
+
+Despejando y simplificando:
+$$ M_2: 2x=11z+ 36 $$
+$$  x=\frac{11z+ 36}{2} $$
+
+
+Ahora podemos reescribir $M_1$ en terminos de $z$:
+$$y= 2z + 6\hspace{1cm} x=\frac{11z+ 36}{2} $$
+$$ M_1: 4x - 2y  =10$$
+$$  4\left(\frac{11z+36}{2}\right) - 2(2z+6)  =10$$
+$$  2\left(11z+36\right) - 4z-12  =10$$
+$$  22z+72 - 4z  =22$$
+$$  18z=-50$$
+
+##
+
+$$  z=-\frac{50}{18}$$
+$$  z=-\frac{25}{9}=-2.77\bar{7}$$
+
+Para sacar los otros 2 valores, reempazemos en sus definiciones:
+$$y= -2\left(\frac{25}{9}\right)+ 6\hspace{1cm} x=\dfrac{-11\left(\dfrac{25}{9}\right)+ 36}{2} $$
+$$y= \frac{-50}{9}+ \frac{54}{9}\hspace{1cm} x=-\dfrac{275}{18}+ \frac{324}{18} $$
+$$y= \frac{4}{9}=0.44\bar{4}\hspace{1cm} x=\dfrac{49}{18}=2.722\bar{2} $$
+
+$$ I_1=\frac{49}{18} \hspace{1cm}I_2=\frac{4}{9} \hspace{1cm}I_3=\frac{25}{9}$$
+
+## Ejercicio 3
+Una parte de máquina tiene un resistor $X$ que sobresale a través de una abertura lateral. Este
+resistor está conectado a otros tres resistores, como se ilustra en la figura. Un voltímetro conectado
+a través de $a$ y $b$ da una lectura de $2 \Omega$. ¿Cuál es la resistencia de X?.
+
+::: {style="text-align:center; width:70%; margin-left: auto; margin-right: auto;"}
+![](./3.png)
+:::
+
+##
+Esto quiere decir que, una vez reducido el circuito a una sola resistencia equivalente, debería dar $2\Omega$
+
+Para saber el valor de $X$, podriamos reducir el ejercicio a una igualdad con una incógnita:
+
+$$ \frac{1}{R_{eq1}}=\frac{1}{X}+ \frac{1}{5}+ \frac{1}{15} + \frac{1}{10}=\frac{1}{2}$$
+$$\frac{1}{X}+ \frac{1}{15} + \frac{3}{10}=\frac{1}{2}$$
+$$\frac{1}{X}+ \frac{2}{30} + \frac{9}{30}=\frac{1}{2}$$
+$$\frac{1}{X}+ \frac{11}{30}=\frac{1}{2}$$
+
+##
+$$\frac{1}{X}=\frac{1}{2}-\frac{11}{30}$$
+$$\frac{1}{X}=\frac{15}{30}-\frac{11}{30}$$
+$$\frac{1}{X}=\frac{4}{30}=\frac{2}{15}$$
+$$X=\frac{15}{2}=7.5$$
+
+Por lo que la resistencia $X$ debe valer $7.5\Omega$ para que el multímetro de una medida de $2\Omega$
+
+## Ejercicio 4
+En la figura se muestra un arreglo triangular de resistores.
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./4.png)
+:::
+
+¿Qué corriente tomaría este arreglo desde una batería de 35.0 V con resistencia interna despreciable, si se conecta a través de
+
+ - ab
+ - bc
+ - ac
+
+##
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+
+## Si reordenamos el circuito:
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./5_1.png)
+:::
+Calculamos la resistencia equivalente:
+$$\frac{1}{R_{T}}=\frac{1}{15}+\frac{1}{10+20}$$
+$$R_T=10\Omega$$
+
+##
+Usando Ley de Ohm:
+$$ V = I \cdot R $$
+$$ I = \frac{V}{R}$$
+$$ I = \frac{35}{10}$$
+$$ I = \frac{7}{2}$$
+$$ I = 3.5 [A]$$
+
+##
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./6.png)
+:::
+
+## Si reordenamos el circuito:
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./6_1.png)
+:::
+
+Calculamos la resistencia equivalente:
+$$\frac{1}{R_{T}}=\frac{1}{10}+\frac{1}{15+20}$$
+$$R_T=7.77\bar{7}\Omega$$
+
+##
+Usando Ley de Ohm:
+$$ V = I \cdot R $$
+$$ I = \frac{V}{R}$$
+$$ I = \frac{35}{7.777}$$
+$$ I = 4.5 [A]$$
+
+##
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./7.png)
+:::
+
+
+## Si reordenamos el circuito:
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./7_1.png)
+:::
+
+##
+Calculamos la resistencia equivalente:
+$$\frac{1}{R_{T}}=\frac{1}{20}+\frac{1}{15+10}$$
+$$R_T=1.11\bar{1}\Omega$$
+
+Usando Ley de Ohm:
+$$ V = I \cdot R $$
+$$ I = \frac{V}{R}$$
+$$ I = \frac{35}{11.111}$$
+$$ I = 3.15 [A]$$

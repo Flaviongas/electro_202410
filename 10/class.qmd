@@ -1,0 +1,285 @@
+---
+title: "Repaso Prueba 3: Ley de Ampere, Faraday-Lenz y Biot-Savart"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+
+# Fórmulas
+
+## Fem de una bobina
+
+::: {style="text-align:center; width:35%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+$$\varepsilon_2 = -N_2 \frac{d\phi_{B_2}}{dt}$$
+Donde $N_2$ es el numero de bobinas.
+
+##
+
+Inductancia mutua de los circuitos: $M_{12}$
+$$M_{12}= \frac{\phi_{B_{12}}}{i_1}$$
+Donde $\phi_{B_{12}}$ es el flujo proveniente del primer cable sobre el segunda.
+
+### Para bobinas
+
+$$M_{12}= \frac{N_2 \cdot \phi_{B_{12}}}{i_1}$$
+Donde $\phi_{B_{12}}$ es el flujo proveniente de la primera bobina sobre la segunda.
+
+
+## Forma alternativa de Fem inducida en bobinas
+Cuando se produce un cambio de corriente en la bobina 1, la fem en la bobina 2 cambia:
+$$\varepsilon_2 = - M_{21} \frac{di_1}{dt}$$
+Y viceversa
+$$\varepsilon_1 = - M_{12} \frac{di_2}{dt}$$
+
+## Auto-inductancia
+Cuando una corriente empieza a pasar por un cable, se genera una fem en sentido contrario.
+$$\varepsilon_L = -L \frac{dI}{dt}$$
+Donde $L$ es la inductancia de la espira.
+
+$$L= N \frac{d\phi_B}{dI}$$
+
+O, si no se tiene funciones derivables:
+$$L= N \frac{\phi_B}{I}$$
+
+
+## Ejercicio 1
+Una bobina en forma de solenoide con $25$ espiras de alambre está devanada en forma compacta y alrededor de otra bobina con $300$ espiras. El solenoide interior tiene $25 cm$ de longitud y $2 cm$ de
+diámetro. En cierto momento, la corriente en el solenoide interior es de $0.120 A$ y aumenta a una tasa de $1.75 \cdot 10^3 A/s$. Calcule:
+
+- a) El flujo magnético medio a través de cada espira del solenoide interno (Campo magnético de un solenoide: $B = \frac{\mu_o \cdot N \cdot I}{L}$)
+- b) La inductancia mutua de los dos solenoides 
+- c) La fem inducida en el solenoide exterior cambiando la corriente en el solenoide exterior.
+
+## a)
+$$B = \frac{\mu_o \cdot N \cdot I}{L}$$
+$$B = \frac{4\pi \cdot 10^{-7} (300)(0.12)}{0.25}$$
+$$B = 1.81 \cdot 10^{-4} [T]$$
+Para calcular el flujo del campo magnético, usamos la Ley de Ampere:
+$$\phi_B = B \cdot A \cdot \cos{\theta}$$
+$$\phi_B = (1.81 \cdot 10^{-4} [T])\pi (0.01 [m])^2$$
+$$\phi_B = 5.68 \cdot 10^{-8} [Wb]$$
+
+## b)
+Ocupamos la formula para inductancia mutua:
+$$M= \frac{N\cdot \phi_{B}}{i_1}$$
+$$M= \frac{(25)\cdot (5.68 \cdot 10^{-8})}{0.12}$$
+$$M= 1.18 \cdot 10^{-5} [H]$$
+
+## c)
+Por último, ocupamos la formula para el fem:
+$$\varepsilon = -M \frac{di}{dt}$$
+$$\varepsilon = -(1.18 \cdot 10^{-5} [H])(1750 [A/s])$$
+$$\varepsilon = -0.0208 [V]$$
+
+
+## Ley de Ampere
+$$ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_T$$
+
+Donde $d\vec{l}$ es un vector paralelo al campo mágnetico en cada punto.
+
+### Consecuencia
+
+Indica que la corriente se puede definir como:
+$$ i= \int_S \vec{J} \cdot d\vec{S}$$
+
+Donde $\vec{J}$ es la densidad de corriente y $d\vec{S}$ el diferencial de superficie.
+
+## Ejercicio 2
+La figura muestra la sección transversal de un cable coaxial, de radios $a$, $b$ y $c$. En los conductores existen corrientes $i$, iguales distribuidas uniformemente, aunque la exterior tiene sentido contrario.
+
+
+::: {style="text-align:center; width:25%; margin-left: auto; margin-right: auto;"}
+![](./1.png)
+:::
+
+- Deduzca expresiones para $B(r)$ en $[r<c]$, en $[c<r<b]$, en $[b<r<a]$ y en $[r>a]$.
+
+
+##
+Primero, tendriamos que separar el ejercicio en cuatro partes, una para cada sección.
+
+$1: r<c \hspace{2 em} 2: c \leq r \leq b \hspace{2 em} 3: b \leq r \leq a \hspace{2em} 4:a < r$
+
+::: {style="text-align:center; width:45%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+## Primera sección
+
+::: {style="text-align:center; width:25%; margin-left: auto; margin-right: auto;"}
+![](./primera.png)
+:::
+$$ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_1$$
+$d\vec{l}$ es paralelo al campo, por lo que se puede escribir de esta forma:
+$$ \int B \cdot dl=\mu_0 I_1$$
+
+##
+Podemos sacar la $B$ fuera de la integral:
+$$  B \int dl=\mu_0 I_1$$
+$$  B l=\mu_0 I_1$$
+Recordemos que $l$ es el perimetro del cable.
+
+$$  B \cdot 2\pi r=\mu_0 I_1$$
+$$  B =\frac{\mu_0 I_1}{2\pi r}$$
+
+##
+Ahora, necesitamos definir $I_1$, por lo que podemos utilizar esta relación de proporcionalidad anteriormente explicada.
+$$\frac{I_T}{\pi C^2}=\frac{I_1}{\pi r^2}$$
+Despejando $I_1$:
+$$I_1=\frac{I_T \cdot r^2}{ C^2}$$
+
+##
+Por último, reemplazando en la definición de $B$:
+$$  B =\frac{\mu_0 I_T r^2}{2\pi C^2r}$$
+$$  B =\frac{\mu_0 I_T r}{2\pi C^2}$$
+
+## Segunda sección
+::: {style="text-align:center; width:25%; margin-left: auto; margin-right: auto;"}
+![](./segunda.png)
+:::
+Exactamente igual que la sección anterior, pero sin definir $I_1$:
+$$ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_T$$
+$$ \int B \cdot dl=\mu_0 I_T$$
+
+##
+$$  B \int dl=\mu_0 I_T$$
+$$  B l=\mu_0 I_T$$
+$$  B \cdot 2\pi r=\mu_0 I_T$$
+$$  B =\frac{\mu_0 I_T}{2\pi r}$$
+
+## Tercera sección
+::: {style="text-align:center; width:25%; margin-left: auto; margin-right: auto;"}
+![](./tercera.png)
+:::
+El inicio es igual que las dos secciones anteriores:
+$$ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_3$$
+$$ \int B \cdot dl=\mu_0 I_3$$
+
+##
+$$  B \int dl=\mu_0 I_3$$
+$$  B l=\mu_0 I_3$$
+$$  B \cdot 2\pi r=\mu_0 I_3$$
+$$  B =\frac{\mu_0 I_3}{2\pi r}$$
+
+Pero, tenemos que definir ahora $I_3$, que sería la suma de la corriente del conductor interno menos el externo:
+
+$$I_3= I_T - I_{3a}$$
+
+##
+Para esto, podemos usar nuevamente la relación de proporcionalidad:
+$$\frac{I_T}{\pi (a^2 - b^2)}=\frac{I_{3a}}{\pi (r^2 - b^2)}$$
+
+::: {style="text-align:center; width:25%; margin-left: auto; margin-right: auto;"}
+![](./tercera.png)
+:::
+
+$$I_{3a}=\frac{I_T \cdot \pi (r^2 - b^2)}{\pi (a^2 - b^2)}$$
+
+##
+
+$$I_{3a}=\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}$$
+Reemplazando:
+$$I_3= I_T - I_{3a}$$
+$$I_3= I_T -\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}$$
+Y simplificando:
+$$I_3= \frac{I_T \cdot  (a^2 - b^2)}{ (a^2 - b^2)}-\frac{I_T \cdot  (r^2 - b^2)}{ (a^2 - b^2)}$$
+
+$$I_3= \frac{I_T \cdot  (a^2 - r^2)}{ (a^2 - b^2)}$$
+
+##
+Por lo que, reemplazando:
+$$  B =\frac{\mu_0 I_3}{2\pi r}$$
+$$  B =\frac{\mu_0 \frac{I_T \cdot  (a^2 - r^2)}{ (a^2 - b^2)}}{2\pi r}$$
+$$  B =\mu_0 \frac{I_T \cdot  (a^2 - r^2)}{2\pi r (a^2 - b^2)}$$
+
+## Cuarta sección
+No hay necesidad de hacer cálculos, las corrientes son iguales pero en sentido contrario, por lo que se cancelan. Al no haber corriente, no hay campo magnético.
+
+## Ejercicio 3
+Una barra conductora vertical que se desliza horizontalmente hacia la derecha con velocidad $v= 2.3 \frac{m}{s}$ sobre dos barras conductoras que forman un ángulo de $\alpha = 60 \degree$. Hay un campo mágnetico uniforme constante $B = 0.5 T$ cuyo sentido es hacia afuera de la pantalla. Si en el instante inicial $t=0$ la barra se encuentra en el vértice izquierdo del circuito, calcule:
+
+::: {style="text-align:center; width:55%; margin-left: auto; margin-right: auto;"}
+![](./3.png)
+:::
+
+## Calcule
+
+- a) La fuerza electromotriz inducida en el circuito en el instante de tiempo $t= 15s$.
+
+- b) Calcule la corriente eléctrica que circula por el circuito en el instante $t= 15s$, si la resistencia eléctrica es $5\Omega$.
+
+## a)
+Para esto, hay que usar la ley de Faraday y la definición de Flujo magnético.
+
+#### Flujo del campo magnético
+$$\phi_B = BA\cos{(\theta)}$$
+
+#### Ley de Faraday
+$$\varepsilon= -\frac{d\phi_{B}}{dt}$$
+
+Ya tenemos la magnitud del campo mágnetico, por lo que debemos definir el área, pero surge un problema, el área cambia con el tiempo.
+
+##
+De todas formas, podemos definir el área inicial como el área del triangulo:
+
+::: {style="text-align:center; width:95%; margin-left: auto; margin-right: auto; display: flex; flex-direction: row;"}
+![](./6.png)
+
+![](./7.png)
+:::
+
+$$A= \frac{a\cdot h}{2}$$
+
+##
+Idealmente deberiamos expresar el crecimiento del area como una función en base a una variable, en este caso elegiremos $a$.
+
+La longitud $a$ crece a la misma velocidad que la vara que se está moviendo.
+$$\frac{da}{dt}= v$$
+
+Ahora podriamos definir $h$ en base a $a$, podemos hacer eso con la tangente:
+$$\tan{(\alpha)}= \frac{h}{a}$$
+$$ h = a\tan{(\alpha)}$$
+
+Reemplazando en la definición de área:
+$$A= \frac{a^2 \tan{(\alpha)}}{2}$$
+
+##
+Ahora podemos usar esta nueva función evaluada en el angulo.
+
+
+$$\phi_B = B\left( \frac{a^2 \tan{(60 \degree)}}{2}\right)\cos{(\theta)}$$
+El vector campo magnético y el de superficie son paralelos.
+$$\phi_B = B\left( \frac{a^2 \tan{(60 \degree)}}{2}\right)$$
+$$\phi_B = \frac{Ba^2 \sqrt{3}}{2}$$
+Ahora hay que derivar
+$$\frac{d(\phi_B)}{dt} = \frac{d \left (\frac{Ba^2 \sqrt{3}}{2}\right)}{dt}$$
+
+##
+$$\frac{d(\phi_B)}{dt} = - \frac{\frac{B\sqrt{3}}{2}d \left (a^2 \right)}{dt}$$
+$$\frac{d(\phi_B)}{dt} = - \frac{\frac{B\sqrt{3}}{2}d \left (a^2 \right)}{dt}$$
+$$\frac{d(\phi_B)}{dt} = - \frac{2aB\sqrt{3}}{2} \frac{da}{dt}$$
+
+Recordemos que $\frac{da}{dt}=v$.
+$$\frac{d(\phi_B)}{dt} = - aBv\sqrt{3} $$
+Como tal, no podemos evaluar esto en $t=15$, por lo que tenemos que reescribir respecto a $t$.
+
+##
+La longitud $a$ sería simplemente:
+$$a=vt$$
+Reemplazando:
+$$\frac{d(\phi_B)}{dt} = - (vt)Bv\sqrt{3} $$
+$$\varepsilon= - tBv^2\sqrt{3} $$
+Evaluando en los datos dados:
+$$\varepsilon= - (15s)(0.5 T)(2.3 m/s)^2\sqrt{3} $$
+$$\varepsilon= - 68.72 V$$
+
+## b)
+Dado que el instante es el mismo ($t=15s$) y nos dan la resistencia $R = 5\Omega$, podemos usar la Ley de Ohm.
+
+$$I = \frac{\varepsilon}{R}$$
+$$I = \frac{68.72 V}{5 \Omega}$$
+$$I = 13.74 [A]$$
+

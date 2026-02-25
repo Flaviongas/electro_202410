@@ -1,0 +1,313 @@
+---
+title: "Resistencias y Mallas de Kirchhoff"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+## ¿Qué es una resistencia?
+Una resistencia es un componente que disminuye el flujo de corriente (A), usualmente conviertendo electricidad en calor.
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./real_resistor.jpg)
+:::
+
+## Configuraciones
+
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./Chapter_5_-_Series_And_Parallel_Circuits.webp)
+:::
+
+
+## ¿Cómo sumar resistores?
+
+
+Si están en serie: $$R_T = R_1 + R_2 + ... + R_n$$
+Si están en paralelo: $$\frac{1}{R_T}=\frac{1}{R_1}+\frac{1}{R_2}+ ... + \frac{1}{R_n}$$
+
+## Ejercicio 1
+
+Encontrar resistencia equivalente, además de su corriente.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./1.png)
+:::
+
+##
+
+Recordemos que el objetivo es reducir todo el circuito a una sola resistencia equivalente.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+##
+
+
+::: {style="text-align:center; width:70%; margin-left: auto; margin-right: auto;"}
+![](./3.png)
+:::
+
+$$R_{eq1}= R_7 +R_8$$
+$$R_{eq1}= 400 + 500$$
+$$R_{eq1}= 900 $$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./4.png)
+:::
+
+##
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+
+
+$$\frac{1}{R_{eq2}}= \frac{1}{R_5} +\frac{1}{R_6} +\frac{1}{R_{eq1}}$$
+$$\frac{1}{R_{eq2}}= \frac{1}{1800} +\frac{1}{1400} +\frac{1}{900}$$
+
+
+##
+
+$$\frac{1}{R_{eq2}}= \frac{1}{420}$$
+$$R_{eq2}= 420$$
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./5_1.png)
+:::
+
+## 
+
+$$R_{eq3}= R_4 + R_{eq2}$$
+$$R_{eq3}= 600 + 420$$
+$$R_{eq3}= 1020$$
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./6.png)
+:::
+
+## 
+
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./7.png)
+:::
+
+$$\frac{1}{R_{eq4}}= \frac{1}{340} +\frac{1}{1020} $$
+
+##
+
+$$\frac{1}{R_{eq4}}= \frac{1}{255} $$
+$$R_{eq4}= 255 $$
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./7_1.png)
+:::
+
+##
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./8.png)
+:::
+
+
+$$R_{T}= R_1 + R_{eq4} + R_3$$
+$$R_{T}= 55 + 255 + 50$$
+$$R_{T}= 360$$
+
+# ¿Y la corriente?
+
+## 
+
+$$V= I \cdot R$$
+$$\frac{V}{R}= I $$
+$$\frac{24}{360}= 0.0\bar{6} $$
+
+## Ejercicio 2
+
+Encontrar resistencia equivalente.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./10.png)
+:::
+
+##
+
+$$R_{eq1}= 4 + 5 +3$$
+$$R_{eq1}= 12$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./11.png)
+:::
+
+##
+
+$$\frac{1}{R_{eq2}}= \frac{1}{4} +\frac{1}{12} $$
+$$\frac{1}{R_{eq2}}= \frac{4}{12}$$
+$$R_{eq2}= 3$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./12.png)
+:::
+
+##
+
+
+$$R_{eq3}= 3+3$$
+$$R_{eq3}= 6$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./13.png)
+:::
+
+##
+
+$$\frac{1}{R_{eq4}}= \frac{1}{6} +\frac{1}{6} $$
+$$\frac{1}{R_{eq4}}= \frac{2}{6}$$
+$$\frac{1}{R_{eq4}}= 3$$
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./14.png)
+:::
+
+##
+
+$$R_{eq4}= 3+2+1$$
+$$R_{eq4}= 6$$
+
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./15.png)
+:::
+
+## Mallas de Kirchhoff
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./meme.png)
+:::
+
+## Leyes de Kirchhoff
+
+La suma de las diferencias de potencial (voltaje) en cualquier malla debe ser igual a 0.
+
+$$\sum V = 0$$
+
+## Ejercicio 3
+Encontrar los valores de la corrientes (I) en cada malla.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./16.png)
+:::
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./16.png)
+:::
+
+Recordemos que $V= R \cdot I$
+
+$$(1) \hspace{1cm}5V -2I_1-5I_1+5I_2-8I_1=0$$
+$$(1) \hspace{1cm}5V -15I_1+5I_2=0$$
+
+## 
+Recomendaría, por facilidad visual y porque estamos trabajando con solo 2 variables, realizar las siguientes sustituciónes. $$x=I_1$$ $$y=I_2$$
+$$(1) \hspace{1cm}5[V] -15x+5y=0$$
+$$(1) \hspace{1cm}5= 15x-5y$$
+
+##
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./16.png)
+:::
+Ahora, para la segunda malla
+$$(2) \hspace{1cm}-3I_2-6I_2-5I_2+5I_1=0$$
+$$(2) \hspace{1cm}-3y-6y-5y+5x=0$$
+$$(2) \hspace{1cm}-14y+5x=0$$
+
+##
+Ahora simplemente despejamos las variables:
+
+$$(2) \hspace{1cm}-14y+5x=0$$
+$$(2) \hspace{1cm}x=\frac{14y}{5}$$
+Reemplazamos en $(1)$
+
+$$(1) \hspace{1cm}5= 15\cdot \left ( \frac{14y}{5}\right )-5y$$
+$$(1) \hspace{1cm}5= 3\cdot \left ( 14y\right )-5y$$
+$$(1) \hspace{1cm}5= \left ( 42y\right )-5y$$
+$$(1) \hspace{1cm}5=  37y$$
+$$(1) \hspace{1cm}y=\frac{5}{37}$$
+
+##
+Por lo que x:
+$$(2) \hspace{1cm}x=\frac{14 \cdot{\left ( \dfrac{5}{37}\right )}}{5}$$
+$$(2) \hspace{1cm}x=\frac{14}{37}$$
+Deshaciendo la sustitución y pasando a decimal:
+$$x=I_1=0.3783$$
+$$y=I_2=0.1351$$
+
+## Ejercicio 4
+Encontrar la magnitud de la corrientes.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./17.png)
+:::
+
+Hay 2 fuentes, por lo tanto hay 2 corrientes, que en un punto se suman. Podemos representar esto de la siguiente manera.
+$$(1)\hspace{1cm} I_1+I_2=I_3$$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./18.png)
+:::
+
+$$(2) \hspace{1cm}2[V] -2I_1 - 4I_3 =0$$
+$$(3) \hspace{1cm}6[V] -1I_1 - 4I_3 =0$$
+
+##
+Nuevamente, recomendaría hacer la siguiente sustitución:$$x=I_1$$ $$y=I_2$$ $$z=I_3$$
+Por lo que las ecuaciónes quedarían así:
+$$(1)\hspace{1cm}x+y=z$$
+$$(2) \hspace{1cm}2 -2x - 4z =0$$
+$$(3) \hspace{1cm}6 -1y - 4z =0$$
+
+##
+Hay multiples maneras de resolver este tipo de sistema de ecuaciones, pero yo recomendaría reemplazar $(1)$ en las demas ecuaciones.
+
+$$(1)\hspace{1cm}x+y=z$$
+$$(2) \hspace{1cm}2 -2x - 4x-4y =0$$
+$$(3) \hspace{1cm}6 -1y - 4x-4y =0$$
+Reduciendo y despejando:
+$$(2) \hspace{1cm}2 - 6x-4y =0$$
+$$(3) \hspace{1cm}6 - 4x-5y =0$$
+
+##
+$$(2) \hspace{1cm}2 = 6x+4y $$
+$$(3) \hspace{1cm}6 = 4x+5y$$
+
+Despejemos y de $(2)$:
+$$y =\frac{2-6x}{4}$$
+
+Reemplazando este valor en $(3)$:
+$$(3) \hspace{1cm}6 = 4x+5\cdot \left (\frac{2-6x}{4} \right )$$
+$$(3) \hspace{1cm}6 = 4x+\left (\frac{10-30x}{4} \right )$$
+$$(3) \hspace{1cm}24 = 16x+10-30x$$
+$$(3) \hspace{1cm}14 = -14x$$
+$$(3) \hspace{1cm}x = -1$$
+
+##
+Reemplazamos en nuestro despeje de $y$:
+$$y =\frac{2-6(-1)}{4}$$
+$$y =\frac{8}{4}=2$$
+Por lo tanto en $(1)$:
+$$(1)\hspace{0.5cm}-1+2=z$$
+$$z=1$$
+Deshaciendo la sustitución:
+$$I_1=-1 [A]$$
+$$I_2=2 [A]$$
+$$I_3=1 [A]$$
+
+# Gracias por su atención

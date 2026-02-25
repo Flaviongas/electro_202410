@@ -1,0 +1,235 @@
+---
+title: "Mutua-inductancia y Auto-inductancia"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+# Inductancia
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./1.gif)
+:::
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./2.gif)
+:::
+
+## Mutua-inductancia
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./3.jpg)
+:::
+
+##
+Necesita un flujo cambiante, por lo que para mantener una continua Mutua-inductancia, se debería usar corriente alterna.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./4.gif)
+:::
+
+# Fórmulas
+
+## Fem de una bobina
+
+::: {style="text-align:center; width:35%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+$$\varepsilon_2 = -N_2 \frac{d\phi_{B_2}}{dt}$$
+Donde $N_2$ es el numero de bobinas.
+
+##
+
+Inductancia mutua de los circuitos: $M_{12}$
+$$M_{12}= \frac{\phi_{B_{12}}}{i_1}$$
+Donde $\phi_{B_{12}}$ es el flujo proveniente del primer cable sobre el segunda.
+
+### Para bobinas
+
+$$M_{12}= \frac{N_2 \cdot \phi_{B_{12}}}{i_1}$$
+Donde $\phi_{B_{12}}$ es el flujo proveniente de la primera bobina sobre la segunda.
+
+
+## Forma alternativa de Fem inducida en bobinas
+Cuando se produce un cambio de corriente en la bobina 1, la fem en la bobina 2 cambia:
+$$\varepsilon_2 = - M_{21} \frac{di_1}{dt}$$
+Y viceversa
+$$\varepsilon_1 = - M_{12} \frac{di_2}{dt}$$
+
+## Ejercicio 1
+Dos solenoides $A$ y $B$, colocados uno cerca del otro y compartiendo el mismo eje cilíndrico, tienen $400$ y $700$ vueltas, respectivamente. En la bobina $A$ una corriente de $3.5 [A]$ produce un flujo promedio de $300 \mu Wb$ por cada vuelta de $A$ y un flujo de $90\mu Wb$ por cada vuelta de $B$.
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./6.png)
+:::
+
+##
+
+### Calcular
+- a) La inductancia mutua de los dos solenoides
+- b) La fem inducida en el solenoide $B$ cuando la corriente en el solenoide $A$ aumenta con una rapidez de $0.5 \left[\dfrac{A}{s}\right]$
+- c) La inductancia del solenoide $A$
+
+## Inductancia mutua de los dos solenoides
+Recordemos la formula para la inductancia mutua:
+$$M_{12}= \frac{N_2 \cdot \phi_{B_{12}}}{i_1}$$
+En este caso $1$ es $A$ y $2$ es $B$:
+$$M_{AB}= \frac{N_B \cdot \phi_{B_{AB}}}{i_1}$$
+
+La corriente de la bobina $A$ es dada:
+$$i_A= 3.5 [A]$$
+
+##
+El numero de vueltas de la bobina $B$ también es dado:
+$$N_B = 700$$
+Por último, el fluo tambien se da en el enunciado:
+$$\phi_{B_{AB}} = 90\mu Wb$$
+
+Por lo que solo habría que reemplazar:
+
+$$M_{AB}= \frac{700 \cdot 90 \cdot 10^{-6} [Wb]}{3.5 [A]}$$
+$$M_{AB}= 0.018 [H]$$
+
+## Fem inducida cuando la corriente aumenta
+$$\varepsilon_2 = - M_{21} \frac{di_1}{dt}$$
+Adaptandolo a este ejercicio:
+$$\varepsilon_b = - M_{AB} \frac{di_A}{dt}$$
+Y reemplazando:
+$$\varepsilon_b = - 0.018 [H] \cdot 0.5 \left [ \frac{A}{s} \right ]= -0.009 [V]$$
+
+
+## La inductancia del solenoide $A$
+Para esto debemos introducir el concepto de Auto-inductancia.
+
+###### Auto-inductancia
+Cuando una corriente empieza a pasar por un cable, se genera una fem en sentido contrario.
+$$\varepsilon_L = -L \frac{dI}{dt}$$
+Donde $L$ es la inductancia de la espira.
+
+$$L= N \frac{d\phi_B}{dI}$$
+
+O, si no se tiene funciones derivables:
+$$L= N \frac{\phi_B}{I}$$
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./7.png)
+:::
+
+
+##
+Por lo que la inductancia del solenoide $A$:
+$$L= N \frac{d\phi_B}{dI}$$
+Pero dado que el flujo no son funciones derivables, ocupamos esta alternativa:
+$$L= N \frac{\phi_B}{I}$$
+$$L_A= N_A \frac{\phi_{B_A}}{i_A}$$
+$$L_A= 400 \frac{300 \cdot 10^{-6} [Wb]}{3.5 [A]}$$
+$$L_A = 0.0034 [H]$$
+
+## Ejercicio 2
+Suponga que la corriente $i_2$  en la bobina circundante exterior está dada  por:
+
+$i_2    =(2.0\cdot10^6  \left [\frac{A}{s} \right ])t$ y que la Mutua-inductancia es $25 \cdot 10^{-6} [H]$ . Además la bobina interior tiene $10$ vueltas.
+
+- a) En el tiempo $t = 3.0 \mu s$, ¿qué flujo magnético medio a través de cada espira del solenoide es causado por la corriente en la bobina exterior circundante?
+- b) ¿Cuál es la fem inducida en el solenoide?
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./8.png)
+:::
+
+## a)
+En el tiempo $t = 3.0 ms$, ¿qué flujo magnético medio a través de cada espira del solenoide es causado por la corriente en la bobina exterior circundante?
+
+$$i_2    =(2\cdot10^6  \left [\frac{A}{s} \right ])(3 \cdot 10^{-6} s)$$
+$$i_2    =6  \left [A \right ]$$
+
+Para encontrar el flujo medio a través de cada espira del solenoide, se despeja $\phi_{B1}$ en la ecuación:
+
+$$M_{12}= \frac{N_1 \cdot \phi_{B_{12}}}{i_1}$$
+$$ \phi_{B_{12}}=\frac{M_{12} \cdot i_1} {N_1}$$
+
+##
+
+$$\phi_B = \frac{(25 \cdot 10^{-6} [H])\cdot 6 [A]}{10}$$
+$$\phi_B =1.5 \cdot 10^{-7} [Wb]$$
+
+## b)  ¿Cuál es la fem inducida en el solenoide?
+La fem inducida en $\varepsilon_1$ está dada por la ecuación:
+
+$$\varepsilon_1=-M \frac{di}{dt}$$
+
+$$\varepsilon_1=-(25 \cdot 10^{-6} [H]) \cdot \frac{d}{dt} \left[\left(2 \cdot 10^6 \left[\frac{A}{s}\right]\right) t \right]$$
+$$\varepsilon_1=-(25 \cdot 10^{-6} [H]) \cdot \left(2 \cdot 10^6 \left[\frac{A}{s}\right]\right)$$
+$$\varepsilon_1= -50 [V]$$
+
+## Ejercicio 3
+
+Dos bobinas están muy cerca una de la otra. La primera tiene uan corriente que varía con el tiempo conocida por $I(t)= (5 [A]) \cdot e^{-0.0250t} \cdot \sin(377t)$. En $t= 0.8 s$, la fem medida en la segunda bobina es $-3.2 [V]$. ¿Cuál es la inductancia mutua?
+
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./9.png)
+:::
+
+##
+Para calcular la inductancia mutua con estos datos, podemos utilizar la ecuación que describe la fem.
+
+El tiempo es $0.8 s$.
+$$I(t)= (5 [A]) \cdot e^{-0.025t} \cdot \sin(377t)$$
+$$\varepsilon = - M \frac{dI}{dt}$$
+$$M=\frac{-\varepsilon}{\frac{dI}{dt}}$$
+
+Por lo que necesitamos derivar la función corriente:
+$$\frac{dI}{dt}= 5 [A] \frac{d}{dt} [e^{-0.025t} \cdot \sin(377t)]$$
+
+##
+
+$$\frac{dI}{dt}= 5 \cdot [(-0.025)\cdot e^{-0.025t}\cdot \sin(377t) +  e^{-0.025t}\cdot \cos(377t)\cdot 377 ]$$
+
+Reemplazando $t=0.8$:
+$$\frac{dI}{dt}= 5 \cdot [(-0.025)\cdot e^{-0.025(0.8)}\cdot \sin(377(0.8)) +  e^{-0.025(0.8)}\cdot \cos(377(0.8))\cdot 377 ]$$
+(En radianes)
+$$\frac{dI}{dt}= 5\cdot e^{-0.02} \cdot [(-0.025)\cdot \sin(377(0.8)) +  \cos(377(0.8))\cdot 377 ]$$
+$$\frac{dI}{dt}=1.85 \cdot 10^3 \left [\frac{A}{s}\right]$$
+
+## Reemplazando
+
+$$M=\frac{-\varepsilon}{\frac{dI}{dt}}$$
+$$M=\frac{- (-3.20)}{1.85 \cdot 10^3}$$
+$$M=1.73 \cdot 10^{-3} [H]$$
+
+## Ejercicio 4
+Una bobina en forma de solenoide con $25$ espiras de alambre está devanada en forma compacta y alrededor de otra bobina con $300$ espiras. El solenoide interior tiene $25 cm$ de longitud y $2 cm$ de
+diámetro. En cierto momento, la corriente en el solenoide interior es de $0.120 A$ y aumenta a una tasa de $1.75 \cdot 10^3 A/s$. Calcule:
+
+- a) El flujo magnético medio a través de cada espira del solenoide interno (Campo magnético de un solenoide: $B = \frac{\mu_o \cdot N \cdot I}{L}$)
+- b) La inductancia mutua de los dos solenoides 
+- c) La fem inducida en el solenoide exterior cambiando la corriente en el solenoide exterior.
+
+## a)
+$$B = \frac{\mu_o \cdot N \cdot I}{L}$$
+$$B = \frac{4\pi \cdot 10^{-7} (300)(0.12)}{0.25}$$
+$$B = 1.81 \cdot 10^{-4} [T]$$
+Para calcular el flujo del campo magnético, usamos la Ley de Ampere:
+$$\phi_B = B \cdot A \cdot \cos{\theta}$$
+$$\phi_B = (1.81 \cdot 10^{-4} [T])\pi (0.01 [m])^2$$
+$$\phi_B = 5.68 \cdot 10^{-8} [Wb]$$
+
+## b)
+Ocupamos la formula para inductancia mutua:
+$$M= \frac{N\cdot \phi_{B}}{i_1}$$
+$$M= \frac{(25)\cdot (5.68 \cdot 10^{-8})}{0.12}$$
+$$M= 1.18 \cdot 10^{-5} [H]$$
+
+## c)
+Por último, ocupamos la formula para el fem:
+$$\varepsilon = -M \frac{di}{dt}$$
+$$\varepsilon = -(1.18 \cdot 10^{-5} [H])(1750 [A/s])$$
+$$\varepsilon = -0.0208 [V]$$
+
+# Gracias por su atención

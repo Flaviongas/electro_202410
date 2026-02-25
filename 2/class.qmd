@@ -1,0 +1,290 @@
+---
+title: "Ley de Gauss"
+author: "Flavio Jara L."
+format:
+    html
+---
+
+## Ley de Gauss
+
+Sirve para calcular el flujo eléctrico (o campo eléctrico despejando) cuando la carga es simetrica o está definida uniformemente. Aunque igualmente se puede usar en distribuciones no uniformes.
+$$ \Phi_E = \oint_S \vec{E} \cdot d \vec{s}= \frac{Q_{neta}}{\varepsilon_0}$$
+
+Donde $d\vec{s}$ es un vector normal a la superficie gaussiana.
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./dS.png)
+:::
+
+## Detalle importante
+Si $\vec{E}$ es tangente a la superficie gaussiana, da como resultado 0, en otras palabras, dado que la superficie gaussiana por definicion no tiene ancho, las lineas de campo no lo atraviesan.
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./tangent.png)
+:::
+
+
+## ¿Y las distribuciones no uniformes?
+Igualmente se puede usar la Ley de Gauss en estos casos, pero se debe calcular la carga encerrada con anterioridad. $$Q_{neta} \rightarrow dq = \rho \cdot dV$$
+$$\int dq = \int \rho dV$$
+
+
+## Ejemplo que deberían poder hacer
+Un conductor esférico aislado de 16cm de radio tiene una distribución de carga uniforme en todo su volumen y produce un campo eléctrico de 1150$\frac{N}{C}$ fuera de su superficie. Calcular:
+
+- La carga del conductor
+
+- El campo eléctrico a una distancia de 0.5m de su centro.
+
+::: {style="text-align:center; width:80%; margin-left: auto; margin-right: auto;"}
+![](./sencillo.png)
+:::
+
+## La carga del conductor
+
+$$  \oint_S \vec{E} \cdot d \vec{s}= \frac{Q_{neta}}{\varepsilon_0}$$
+
+Se nos da la magnitud de $E$, para desarrollar el producto punto ocupamos la definición: $\vec{A}\cdot\vec{B}=|\vec{A}||\vec{B}|\cos{\theta}$
+$$  \oint_S E \cdot ds  \cos{\theta}= \frac{Q_{neta}}{\varepsilon_0}$$
+
+$$\theta = 0$$
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./cos.png)
+:::
+
+
+##
+
+$$  E \oint_S \cdot ds  = \frac{Q_{neta}}{\varepsilon_0}$$
+Definimos $\oint_S ds$
+$$\oint_S ds= 4\pi R^2$$ 
+Reemplazamos en la fórmula:
+$$E\cdot 4\pi R^2 = \frac{Q_{neta}}{\varepsilon_0}$$
+Despejamos la $Q_{neta}$ de la esfera:
+$$Q_{neta}= \varepsilon_0 \cdot E\cdot 4\pi R^2$$
+$$Q_{neta}= 4\pi (0.16m)^2 \left(1150 \frac{N}{C}\right) \left(8.854 \cdot 10^{-12} \frac{C^2}{N \cdot m^2} \right)$$
+
+##
+### Carga Neta
+$$Q_{neta}= 3.276 \cdot 10^{-9} [C]$$
+
+### Campo eléctrico
+Dado que ya tenemos la carga neta, podemos aplicar directamente la ley de Gauss cambiando el radio.
+
+Esta igualdad se mantiene, porque no cambió la geometría de la superficie gaussiana, solo la distancia:
+$$Q_{neta}= \varepsilon_0 \cdot E\cdot 4\pi r^2$$
+$$\frac{Q_{neta}}{ \varepsilon_0 \cdot 4\pi r^2} = E$$
+(Notar que ocupamos $r$ para la nueva superficie gaussiana)
+
+## 
+$$E = \frac{3.276 \cdot 10 ^{-9} [C]}{4\pi (0.5m)^2 \left( 8.854 \cdot 10 ^{-12} \left [\dfrac{C^2}{N \cdot m^2}\right]\right )}$$
+$$E = 117.775 \left [\frac{N}{C} \right ]$$
+Recordemos el vector unitario $\hat{r}$ con la dirección de d$\vec{s}$:
+
+$$E = 117.775 \hspace{0.2em}\hat{r} \left[ \frac{N}{C} \right]$$
+
+# ¿Cúal es la diferencia entre una esfera maciza y una hueca en lo que a campo eléctrico respecta?
+
+## Ejercicio 1 (Caso General)
+Calcular el campo eléctrico generado por un hilo largo que tiene una carga distribuida linealmente a lo largo del mismo, la densidad de carga lineal del hilo es $\lambda$
+
+::: {style="text-align:center; width:40%; margin-left: auto; margin-right: auto;"}
+![](./hilo.png)
+:::
+
+## Analizemos
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./Pensemos.png)
+:::
+
+## Entonces
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./resultante.png)
+:::
+
+## Superficie gaussiana resultante
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./cilinder.png)
+:::
+
+## Resolviendo
+$$  \oint_S \vec{E} \cdot d \vec{s}= \frac{Q_{neta}}{\varepsilon_0}$$
+Nuevamente $\cos{\theta}= 0$, por lo que:
+$$  E\oint_S   d s= \frac{Q_{neta}}{\varepsilon_0}$$
+Definimos la superficie:
+
+$$ \oint_S   d s=2\pi r l$$
+Entonces:
+$$  E2\pi rl= \frac{Q_{neta}}{\varepsilon_0}$$
+
+##
+Definamos que es $Q_{neta}$ (la densidad de carga lineal del hilo es $\lambda$)
+
+Densidad de carga implica masa partido en volumen o longitud: $$\lambda = \frac{Q_{neta}}{l}$$
+ $$\lambda l = Q_{neta}$$
+
+Finalmente:
+$$  E2\pi rl= \frac{\lambda l}{\varepsilon_0}$$
+$$  E= \frac{\lambda l}{\varepsilon_0 2 \pi r l}$$
+$$  E= \frac{\lambda }{\varepsilon_0 2 \pi r }$$
+
+## Ejercicio 2 (No es ley de Gauss)
+Un anillo de radio $a$ porta una carga positiva total distribuida uniformemente. Calcule el campo eléctrico debido al anillo en un punto que se encuentra a una distancia $x$ de su centro, a lo largo del eje central perpendicular al plano del anillo, tal como se muestra en la figura.
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./disk.png)
+:::
+
+## 
+Dado que no se dió un ancho, asumimos que el anillo tiene solo longitud. Por lo que es una carga lineal.
+
+Usamos la versión infinitesimal de la fórmula del campo eléctrico:
+
+$$\vec{E}=k \frac{q}{r^2} \hat{r} \hspace{0.3em} \rightarrow \hspace{0.3em} dE=k \frac{dq}{r^2} \hat{r}$$
+
+Todos las componentes en el eje Y se cancelan, por lo que tomaremos en cuenta solo el eje X.
+$$dE=k \frac{dq}{r^2} \cdot \cos{\theta} \hat{r}$$
+
+##
+
+##### Analizemos
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./analyze_disk.png)
+:::
+
+Para la formula necesitamos la distancia desde la parte cargada hasta el punto y el coseno del ángulo.
+
+###### ¿Cómo sacamos r y el coseno?
+
+##
+
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./trig_disk.png)
+:::
+
+$$r= \sqrt{a^2 + x^2}$$
+$$\cos{(\theta)} = \frac{x}{\sqrt{a^2 + x^2}}$$
+
+## Al reemplazar
+
+$$dEx= K \frac{dq}{(\sqrt{a^2+x^2})^2} \frac{x}{\sqrt{a^2+x^2}}$$
+
+##### Simplificando
+$$dEx= K \frac{dqx}{(a^2+x^2)^{\frac{3}{2}}} $$
+
+Recordemos que asumimos que la carga era lineal.
+$$dq= \lambda dL$$
+
+
+##### ¿Que es L?
+
+## 
+
+Donde L es la longitud del anillo, aunque esto se termina cancelando.
+
+$$L = 2\pi a$$
+
+Por lo tanto:
+
+$$dEx= K \frac{\lambda dL x}{(a^2+x^2)^{\frac{3}{2}}} $$
+
+Para conseguir la magnitud de $dEx$ debemos integrar
+
+#### ¿En base a que variable integramos?
+
+## 
+
+$$\int dEx= \int_0^L K \frac{\lambda dL x}{(a^2+x^2)^{\frac{3}{2}}} $$
+$$\int dEx=  K \frac{\lambda x}{(a^2+x^2)^{\frac{3}{2}}} \int_0^L dL $$
+$$Ex=  K \frac{\lambda x}{(a^2+x^2)^{\frac{3}{2}}} L $$
+
+Recordemos que $\lambda$ es la **densidad** de carga:
+
+$$\lambda = \frac{Q}{L}$$
+
+
+$$Ex=  K \frac{x}{(a^2+x^2)^{\frac{3}{2}}} L $$
+
+## Ejercicio 3
+
+Una esfera aislante y sólida de radio $R$ tiene densidad de carga no uniforme que varia en función de $r$ de acuerdo a la expresión $\rho = Ar^2$, donde $A$ es una constante y $r$ se mide desde el centro de la esfera.
+
+- Demuestre que la magnitud del campo eléctrico en puntos exteriones a la esfera $(r > R)$ es igual a $E=\frac{AR^5}{5\varepsilon_0 r^2}$
+
+- Demuestre que la magnitud del campo eléctrico en el interior de la esfuera $(r < R)$ es igual a $E=\frac{Ar^3}{5\varepsilon_0 }$
+
+::: {style="text-align:center; width:30%; margin-left: auto; margin-right: auto;"}
+![](./sphere.png)
+:::
+
+## Desarrollo
+
+$$  \oint_S \vec{E} \cdot d \vec{s}= \frac{Q_{neta}}{\varepsilon_0}$$
+
+En este caso la carga neta sería la carga total de la esfera. Pero al no ser uniforme, tenemos que calcularla.
+
+$$ Q_{neta} \rightarrow dq$$
+$$\int dq = \int \rho dV$$
+
+La densidad varía con el radio, por lo que sería conveniente definir la integral respecto a $r$.
+
+#### ¿Como la definimos respecto a $r$?
+
+##
+
+Podemos plantear esta igualdad:
+
+$$ V = \frac{4}{3}\pi r^3$$
+
+$$ dV= 4 \pi r^2 dr $$
+
+Por lo que la integral quedaría:
+
+$$\int dq = \int_0^R \rho 4\pi r^2 dr$$
+$$\int dq = 4\pi\int_0^R \rho  r^2 dr$$
+
+Recordemos que $\rho$ es una función que depende de $r$:
+$$\rho = A r^2$$
+
+##
+$$Q_{esfera}=4\pi\int_0^R A r^4 dr$$
+
+Integrando:
+
+$$Q_{esfera}=\frac{4\pi A R^5}{5} $$
+
+Reemplazando en la ley de Gauss:
+
+$$  \oint_S \vec{E} \cdot d \vec{s}= \frac{4\pi A R^5}{5 \varepsilon_0}$$
+$$  E \oint_S ds= \frac{4\pi A R^5}{5 \varepsilon_0}$$
+$$  E 4\pi r^2= \frac{4\pi A R^5}{5 \varepsilon_0}$$
+
+##
+
+Despejando $E$:
+$$  E = \frac{ A R^5}{5 r^2 \varepsilon_0}$$
+
+###### Demuestre que la magnitud del campo eléctrico en el interior de la esfera $(r < R)$ es igual a $E = \frac{Ar^3}{5\varepsilon_0}$
+
+Desarrollando llegamos a esta misma expresión (notar $r$ en vez de $R$ ):
+
+$$Q_{encerrada}= 4 \pi A \int_0^r r^4 dr$$
+$$Q_{encerrada}= \frac{4 \pi A r^5}{5} dr$$
+
+## Repitiendo...
+
+Todo el proceso es el mismo que el primer punto:
+
+$$  \oint_S \vec{E} \cdot d \vec{s}= \frac{4\pi A r^5}{5 \varepsilon_0}$$
+$$  E \oint_S ds= \frac{4\pi A r^5}{5 \varepsilon_0}$$
+$$  E 4\pi r^2= \frac{4\pi A r^5}{5 \varepsilon_0}$$
+$$  E = \frac{ A r^3}{5 \varepsilon_0}$$
+
+# Gracias por su atención
+

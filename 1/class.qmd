@@ -1,0 +1,224 @@
+---
+title: "Ley de Coulomb y Campo Eléctrico"
+author: "Flavio Jara L."
+format:
+  html
+---
+### La ley de Coulomb
+Sirve para calcular la cantidad de fuerza entre dos particulas eléctricamente cargada o **Fuerza Electroestática**.
+
+##### Versión Escalar
+$$\| F \| = k_e \frac{\|q_1\| \|q_2\|}{r^2}$$
+
+##### Versión Vectorial
+$$\vec{F_{12}} = k \frac{q_1 q_2}{r^2_{12}} \hat{r}_{12}
+$$
+
+###### Recordar
+$F_{12}$ es la fuerza que **$q_1$** ejerce sobre **$q_2$**
+
+
+## La ley de Coulomb
+Donde $$\vec{r}_{12} = \vec{r}_2 - \vec{r}_1$$ y $$r_{12}= \| \vec{r}_{12}\|$$
+
+Por lo tanto la ecuación pasa a ser:
+
+$$\vec{F_{12}} = k \frac{q_1 q_2}{\|\vec{r}_2 - \vec{r}_1 \|^3} (\vec{r}_2 - \vec{r}_1)
+$$
+
+## Ejercicio 1
+Se encuentran 2 cargas puntuales: $q_1 = 10 \mu C$ positiva ubicada en las coordenadas en centimetros A(3,6) y $q_2 = 15 nC$ negativa ubicada en las coordenadas B(-5, -3). Calcular la fuerza que ejerce la carga $q_1$ sobre la carga $q_2$ y los componentes de la fuerza.
+
+```{r, engine = 'tikz'}
+#| fig.align: center
+#| echo: false
+\begin{tikzpicture}
+  \draw[step=1cm,gray,very thin] (-6.4,-6.4) grid (6.4,6.4);
+  \draw[black, ->, very thick] (-6.4,0) -- (6.4,0);
+  \draw[black,->,very thick] (0,-6.4) -- (0,6.4);
+\coordinate [label=below left:O] (a) at (0,0);
+\foreach \i in {-6,...,-2,-1,1,2,...,6}
+\draw[black!65] (\i,.1)--(\i,-.1) node[below] {$\i$};
+\foreach \i in {-6,...,-2,-1,1,2,...,6}
+\draw[black!65] (.1,\i)--(-.1,\i) node[left] {$\i$};
+  \draw (3,6) circle [radius=0.29cm];
+  \draw (-5,-3) circle [radius=0.29cm];
+\end{tikzpicture}
+```
+
+
+## Desarrollo
+
+::: {.fragment fig-align="center"}
+$$\frac{9 \cdot 10^{9} \cdot 10 \cdot 10^{-6} \cdot -15 \cdot 10^{-9} ((-0.05 -0.03)\hat{ı}- (0.03+0.06)\hat{ȷ})}{ \sqrt{(-0.05 -0.03)^2- (-0.03-0.06)^2 [m] }^3} \left [\frac{C^2 \cdot m^3 \cdot N}{C^2} \right ]$$
+:::
+
+::: {.fragment}
+$$\frac{9 \cdot 10 \cdot -15 \cdot 10^{-6} (-0.08\hat{ı} -0.09\hat{ȷ})}{ \sqrt{(-0.08)^2+ (-0.09)^2 [m]}^3} \left[m^3 \cdot N \right ]$$
+:::
+
+::: {.fragment}
+$$\frac{(-0.000108\hat{ı} -0.0001215\hat{ȷ})}{ [\sqrt{0.0145[m]}]^3} \left[m^3 \cdot N \right]$$
+:::
+
+::: {.fragment}
+$$\frac{(-0.000108\hat{ı} -0.0001215\hat{ȷ})}{ 0.00174603121[m^3]} \left[m^3 \cdot N \right]$$
+::: 
+
+::: {.fragment}
+$$-0.6185\hat{ı}-0.06959\hat{ȷ} [N]$$
+::: 
+
+## Ejercicio 2
+Las cargas puntuales $q_1= 5\mu C$ y $q_2=-4\mu C$. Se sitúan en (3,2,1) y (-4,0,6) respectivamente. Determinar la fuerza sobre $q_1$.
+
+::: {style="text-align:center; width:60%; margin-left: auto; margin-right: auto;"}
+![](./a_page-0001.jpg)
+:::
+
+## Desarrollo
+
+::: {.fragment fig-align="center"}
+$$\frac{9 \cdot 10^{9} \cdot (-20) \cdot 10^{-12}  ((3 +4)\hat{ı}+(2)\hat{ȷ}+ (1-6)\hat{k})}{ \sqrt{ ((3 +4)\hat{ı}+(2)\hat{ȷ}+ (1-6)\hat{k})}^3} \left [\frac{C^2 \cdot m^3 \cdot N}{C^2} \right ]$$
+:::
+
+::: {.fragment fig-align="center"}
+$$\frac{9 \cdot 10^{9} \cdot (-20) \cdot 10^{-12}  (7\hat{ı}+2\hat{ȷ}-5\hat{k})}{ \sqrt{ 7^2+2^2+ (-5)^2 [m]}^3} \left [  m^3 \cdot N \right ]$$
+:::
+
+::: {.fragment fig-align="center"}
+$$\frac{(-180) \cdot 10^{-3}  (7\hat{ı}+2\hat{ȷ}-5\hat{k})}{ \sqrt{78}^3} \left [   N \right ]$$
+:::
+::: {.fragment fig-align="center"}
+$$\frac{(-0.18)  (7\hat{ı}+2\hat{ȷ}-5\hat{k})}{688.87} \left [   N \right ]$$
+:::
+
+
+::: {.fragment fig-align="center"}
+$$(-0.0002613)  (7\hat{ı}+2\hat{ȷ}-5\hat{k}) \left [   N \right ]$$
+:::
+::: {.fragment fig-align="center"}
+$$ (-0.001829\hat{ı}-0.00052257\hat{ȷ}+0.0013064\hat{k}) \left [   N \right ]$$
+:::
+::: {.fragment fig-align="center"}
+$$ (-1.829 \cdot 10^{-3}\hat{ı}-5.2257 \cdot 10^{-4}\hat{ȷ}+1.3064 \cdot 10^{-3}\hat{k}) \left [   N \right ]$$
+:::
+
+## Caso arbitrario 
+Imaginemos una carga puntual $Q_p$ y $n$ otras cargas, si fueramos a calcular la fuerza resultante que recibe $Q_p$:
+$$\vec{F}_r= \frac{Q_1 Q_p}{4 \pi \epsilon_0 \left | \vec{r}_{1p}\right |^2} \vec{r}_{1p}+  \frac{Q_2 Q_p}{4 \pi \epsilon_0 \left | \vec{r}_{2p}\right |^2} \vec{r}_{2p}+ ... +  \frac{Q_n Q_p}{4 \pi \epsilon_0 \left | \vec{r}_{np}\right |^2} \vec{r}_{np}$$
+
+::: {.fragment fig-align="center"}
+$$\vec{F}_r= Q_p \frac{1}{4 \pi \epsilon_0} \left [ \frac{Q_1}{\left | \vec{r}- \vec{r}_1 \right |^2} (\vec{r} - \vec{r}_1)+  \frac{Q_2}{\left | \vec{r}- \vec{r}_2 \right |^2} (\vec{r} - \vec{r}_2) + ...+ \frac{Q_n}{\left | \vec{r}- \vec{r}_n \right |^2} (\vec{r} - \vec{r}_n) \right ] $$
+:::
+
+::: {.fragment fig-align="center"}
+$$\vec{F}_r= Q_p \frac{1}{4 \pi \epsilon_0}  \sum_{i=1}^n \frac{Q_i}{\left | \vec{r} - \vec{r}_i \right |^2 } ( \vec{r} - \vec{r}_i)$$
+:::
+
+::: {.fragment fig-align="center"}
+$\hspace{3cm}\vec{F}_r= Q_p \vec{E} \hspace{5cm}$ y despejando $\hspace{5cm} \vec{E}=\frac{\vec{F}_r}{Q_p}$
+:::
+
+## El campo Eléctrico (para cargas puntuales)
+Con el concepto de campo eléctrico, ya no necesitamos cargas para medir la fuerza resultante, ahora podemos medirlo en cualquier punto.
+$$\vec{E} = k \frac{q}{r^2} \hat{r}$$
+Donde $\hat{r}= \frac{\vec{r}}{r}$, $r =\left| \vec{r} \right|$ y $\vec{r} = \vec{r}_p - \vec{r}_q$
+
+Por lo que la fórmula quedaría:
+$$\vec{E} = k \frac{q}{\left | \vec{r}_p - \vec{r}_q \right |^3}  \vec{r}_p - \vec{r}_q $$
+
+## Ejercicio
+Tres cargas puntuales están situadas en un arco circular como se muestra en la figura con $r=4cm$.
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./arc.png)
+:::
+
+a) ¿Cúal es el campo eléctrico *neto* en el punto P, en el centro del arco?
+
+b) Halle la fuerza eléctrica que se ejerce sobre una carga puntual de -5 nC situada en P.
+
+## Desarrollo A
+::: {.fragment fig-align="center"}
+$$\vec{E}_T = \vec{E}_1 +\vec{E}_2 +\vec{E}_3$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_1= 9 \cdot 10^9 \cdot\frac{3 \cdot 10^{-9} (0.3464 \hat{ı} -0.02 \hat{ȷ})}{\sqrt{(0.03464)^2 +(-0.02)^2}^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_1= 27 \frac{(0.3464 \hat{ı} -0.02 \hat{ȷ})}{0.04^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_1= 421875(0.3464 \hat{ı} -0.02 \hat{ȷ})$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_1= (14613 \hat{ı} -8436.5 \hat{ȷ})$$
+:::
+
+
+::: {.fragment fig-align="center"}
+$$\vec{E}_2= 9 \cdot 10^9 \cdot\frac{-2 \cdot 10^{-9} (0.04 \hat{ı})}{\sqrt{ (0.04)^2}^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_2= -18 \cdot\frac{ 0.04 \hat{ı}}{0.04^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_2= \frac{ -18 \hat{ı}}{0.04^2}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_2=  -11250 \hat{ı}$$
+:::
+
+
+
+::: {.fragment fig-align="center"}
+$$\vec{E}_3= 9 \cdot 10^9 \cdot\frac{3 \cdot 10^{-9} (0.3464 \hat{ı} +0.02 \hat{ȷ})}{\sqrt{(0.03464)^2 +(0.02)^2}^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_3= 27 \frac{(0.3464 \hat{ı} +0.02 \hat{ȷ})}{0.04^3}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_3= 421875(0.3464 \hat{ı} +0.02 \hat{ȷ})$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_3= (14613 \hat{ı} +8436.5 \hat{ȷ})$$
+:::
+
+Sumamos todos:
+
+::: {.fragment fig-align="center"}
+$$\vec{E}_T = \vec{E}_1 +\vec{E}_2 +\vec{E}_3$$
+:::
+
+::: {.fragment fig-align="center"}
+$$\vec{E}_T = (14613 \hat{ı} -8436.5 \hat{ȷ})+(-11250 \hat{ı})+(14613 \hat{ı} +8436.5 \hat{ȷ})$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}_T = (17976 \hat{ı})$$
+:::
+
+## Desarrollo B
+b) Halle la fuerza eléctrica que se ejerce sobre una carga puntual de -5 nC situada en P.
+
+::: {.fragment fig-align="center"}
+$$\vec{E}=\frac{\vec{F}_r}{Q_p}$$
+:::
+::: {.fragment fig-align="center"}
+$$\vec{E}\cdot Q_p=\vec{F}_r$$
+::: 
+::: {.fragment fig-align="center"}
+$$\vec{F}_r=(17976 \hat{ı}) \cdot -5 \cdot 10^{-9}$$
+::: 
+::: {.fragment fig-align="center"}
+$$\vec{F}_r=-8.988 \cdot 10^{-5}$$
+::: 
+
+## La próxima clase
+Campo eléctrico en figuras uniformemente cargadas
+
+::: {style="text-align:center; width:500px; margin-left: auto; margin-right: auto;"}
+![](./hasta.gif)
+:::
+Para ver esta artículo como una presentación: [Haz click aquí](https://flavio02.matyplop.cl/electro_1/class.html#/title-slide)
+

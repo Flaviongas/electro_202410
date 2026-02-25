@@ -1,0 +1,242 @@
+---
+title: "Ley de Ampere y Ley de Faraday-Lenz"
+author: "Flavio Jara L."
+format:
+  html
+---
+
+## Densidad de carga
+La densidad de carga se define como la relación de flujo de carga por área transversal unitaria.
+
+Depende de la geometría, se puede tener Densidad de carga:
+
+- Lineal $\rho_L \left[\dfrac{C}{m}\right]$
+- Superficial $\rho_S \left[\dfrac{C}{m^2}\right]$
+- Volumétrica $\rho_V \left[\dfrac{C}{m^3}\right]$
+
+
+
+## Ley de Ampere
+$$ \oint \vec{B} \cdot d\vec{l}=\mu_0 I_T$$
+
+Donde $d\vec{l}$ es un vector paralelo al campo mágnetico en cada punto.
+
+### Consecuencia
+
+Indica que la corriente se puede definir como:
+$$ i= \int_S \vec{J} \cdot d\vec{S}$$
+
+Donde $\vec{J}$ es la densidad de corriente y $d\vec{S}$ el diferencial de superficie.
+
+## Ejercicio 1
+Por un cilindro recto, de radio $a$ e infinitamente largo, tal como se muestra en la figura, circula una corriente eléctrica de Intensidad $I$ que se encuentra uniformemente distribuida en el conductor.
+
+Determinar la intensidad de campo magnético $B$, dentro y fuera del cilindro $C1$.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./1.png)
+:::
+
+## Dentro del cilindro
+
+($C2$ es el radio donde se ubica el campo magnético)
+$$ \oint \vec{B_1} \cdot d\vec{l}=\mu_0 I_1$$
+Usamos la definición de producto punto:
+$$ \oint B_1 \cdot dl \cdot \cos{\theta}=\mu_0 I_1$$
+Recordemos que segun la definición de $\vec{dl}$, es paralela a la dirección del campo, por lo que $\theta = 0$
+$$ \oint B_1 \cdot dl =\mu_0 I_1$$
+
+##
+
+
+En ninguna parte se postula que el campo que sea variable, por lo que tenemos que asumir que es constante.
+$$B_1 \oint  d\vec{l}=\mu_0 I_1$$
+
+Esto se simplifica a:
+$$B_1 \cdot l=\mu_0 I_1$$
+$$B_1 \cdot (2\pi r)=\mu_0 I_1$$
+
+Ahora, tenemos que definir $I_1$.
+Es la corriente a traves del area encerrada $C1$.
+
+Una forma de definir $I_1$ sería a través de una relación de proporcionalidad.
+
+## Relación de proporcionalidad
+Una relación de proporcionalidad simplemente expresa como una cantidad cambia respectoa a otra.
+
+En este caso, mientras mas área haya, más corriente pasará a traves. Es una proporcionalidad directa, por lo que se puede expresar así.
+
+$$\frac{I_1}{A_1}= \frac{I_T}{A_T}$$
+
+Despejando $I_1$:
+
+$$I_1=  \frac{I_T \cdot A_1}{A_T}$$
+
+##
+Reemplazando las áreas:
+
+$$I_1=  \frac{I_T \cdot \pi r^2}{\pi a^2}$$
+$$I_1=  \frac{I_T \cdot  r^2}{ a^2}$$
+
+Volviendo a la ecuación original:
+$$B_1 \cdot (2\pi r)=\mu_0 \frac{I_T \cdot  r^2}{ a^2}$$
+Finalmente:
+$$B_1 = \frac{\mu_0 I_T}{ 2\pi a^2} r$$
+
+
+## Fuera del cilindro
+La lógica es la misma respecto al lado izquierdo de la ecuación
+$$B_2 \cdot (2\pi r)=\mu_0 I_a$$
+En la derecha la corriente ahora es la corriente de todo el cable.
+
+Solo faltaría despejar $B_2$:
+$$B_2=\frac{\mu_0 I_a}{2\pi r}$$
+
+
+## Ejercicio 2
+Un haz de electrones de sección transversal circular de $10mm$ de diámetro en un tubo de rayos catódicos (TRC), tiene una corriente medida de 5 $\mu A$ y una velocidad promedio conocida de electrones de $10^6 \left[\frac{m}{s}\right]$. Calcular la densidad de corriente y carga.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./cable-transformed.png)
+:::
+
+##
+Dado que estamos midiendo un área transversal, podemos definir $d\vec{S}$ así: $$d\vec{S}= \vec{a_z} ds$$
+
+También, ya que el flujo de electrones es unidireccional, podemos definir $J$:
+$$J=J_z \vec{a_z}$$
+
+Por lo que la Ley de Ampere quedaría tal que así:
+$$ i= \iint_S J_z \vec{a_z} \cdot \vec{a_z}ds$$
+La densidad es constante, por lo que podemos sacarla de la integral:
+$$ i=J_z \iint_S  \vec{a_z} \cdot \vec{a_z}ds$$
+
+##
+
+Entonces la integral se vuelve tan solo la superficie:
+$$ i=J_z \cdot A$$
+
+Ya que queremos calcular la densidad, despejemosla:
+$$ J_z= \frac{i}{A}$$
+$$ J_z= \frac{i}{\pi r^2}$$
+
+Y reemplazamos:
+$$ J_z= \frac{5\cdot 10 ^{-6} [A]}{\pi (0.005m)^2}$$
+$$ J_z= 0.0636 \left[\frac{A}{m^2}\right]$$
+
+## 
+
+Ahora para calcular la densidad de carga (volumétrica porque es un tubo tridimensional). No tenemos la carga o el volumen, pero jugando con las unidades podemos conseguir:
+$$\rho_V = \frac{J}{v}$$
+
+Lo cual nos dejaría con unidades de Coulomb sobre metros cúbicos. Reemplazando:
+$$\rho_V = \frac{0.0636 \left[\dfrac{A}{m^2}\right]}{10^6 \left[\dfrac{m}{s}\right]}$$
+$$\rho_V =0.0636  \left[\dfrac{\mu C}{m^3}\right]$$
+$$\rho_V =63.6  \left[\dfrac{nC}{m^3}\right]$$
+
+## Ley de Faraday-Lenz
+Se puede resumir en 2 fórmulas:
+
+#### Flujo de campo mágnetico
+El flujo puede ser expresado como el producto escalar entre el vector campo mágnetico y el vector perpendicular a la superficie.
+$$\phi = \vec{B} \cdot \vec{A}$$
+$$\phi = B \cdot A \cdot \cos{\theta}$$
+
+#### Ley de Lenz
+Mide el cambio del campo magnético a lo largo del tiempo, lo que genera una fuerza eletromotriz (fem o voltaje inducido):
+$$\varepsilon = - \frac{d\phi_B}{dt} \hspace{1 em }[V]$$
+
+## Ejemplo
+Calcular el voltaje inducido por una espira atravesada por un campo magnético variable. Donde el campo es definido por la funcion $B= B_0 \cos{(\omega t)}$.
+
+::: {style="text-align:center; width:50%; margin-left: auto; margin-right: auto;"}
+![](./2.png)
+:::
+
+##
+Definamos inmediatamente la superficie:
+$$S= \pi r^2$$
+Calculemos el flujo:
+$$\phi = BS\cos{(\theta)}$$
+El angulo es $0\degree$: $\cos{(0)}=1$.
+$$\phi = BS$$
+$$\phi = B_0 S \cos{(\omega t)}$$
+$$\phi = B_0 \pi r^2 \cos{(\omega t)}$$
+
+##
+Ahora, podemos calcular el voltaje inducido:
+$$\varepsilon =- \frac{ d\phi}{dt} $$
+$$- \frac{ d\phi}{dt} = B_0 \pi r^2 \cos{(\omega t)}$$
+$$- \frac{ d\phi}{dt} = --B_0 (\pi r^2) (\omega) \sin{(\omega t)}$$
+$$ \frac{ d\phi}{dt} = B_0 (\pi r^2) (\omega) \sin{(\omega t)}$$
+
+### ¿Que significa esto?
+
+##
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./3.png)
+:::
+
+## Ejercicio 3
+Una espira cuadrada de lado $L = 18 cm$ tiene una resistencia de $R = 2\Omega$ y esta se coloca en una región donde hay un campo magnético que varía linealmente con el tiempo según la expresión $B(t) = 0.625t$ ¿Cuál es la corriente inducida en la espira mientras el campo varía?
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./4.png)
+:::
+
+##
+
+Para sacar la corriente se puede usar la ley de Ohm:
+
+$$ I= \frac{V}{R}=\frac{\varepsilon}{R}$$
+
+Para sacar la F.E.M:
+$$\varepsilon = - \frac{d\phi_B}{dt} $$
+Por lo que necesitamos definir el flujo:
+$$\phi = B \cdot A \cdot \cos{\theta}$$
+$$\phi = B \cdot A$$
+$$\phi = 0.625t \cdot (0.18m)^2$$
+
+##
+
+$$\phi = 0.02t$$
+$$\varepsilon = - \frac{d\phi_B}{dt} = -0.02 [V]$$
+
+Ahora simplemente usamos la ley de Ohm:
+$$ I=\frac{\varepsilon}{R}$$
+$$ I=\frac{-0.02 V}{2\Omega}$$
+$$ I=0.01 [A]$$
+
+## Ejercicio 4
+Una bobina con $715$ espiras de $31cm^2$ está situada en un campo magnético uniforme de $1.2 T$ con su eje paralelo a las líneas de inducción. Calcular la fem inducida en la bobina cuando se gira hasta colocar su eje a $80\degree$ de las linea de inducción en un tiempo de $8.3$ segundos.
+
+::: {style="text-align:center; width:100%; margin-left: auto; margin-right: auto;"}
+![](./5.png)
+:::
+Flujo de una bobina: 
+
+$$\phi = N \cdot B \cdot A \cdot \cos{\theta}$$
+
+##
+Para saber la fem inducida debemos saber la diferencia entre la fem inicial y la final.
+
+#### Inicial
+$$\phi_0 = 715 \cdot 1.2 [T] \cdot 0.0031 [m^2] \cdot \cos{(0)} $$
+$$\phi_0 = 2.6598 \hspace{1 em}[Tm^2]$$
+$$\phi_0 = 2.66 \hspace{1 em}[Wb]$$
+
+#### Final
+$$\phi_f = 715 \cdot 1.2 [T] \cdot 0.0031 [m^2] \cdot \cos{(80)} $$
+$$\phi_f = 2.6598 \cdot 0.17 \hspace{1 em}[Tm^2]$$
+$$\phi_f = 0.45 \hspace{1 em}[Wb]$$
+
+##
+Para calcular la fem, debemos usar la versión no continua de la Ley de Lenz:
+$$\varepsilon = - \frac{d\phi_B}{dt} \hspace{1 em }[V]$$
+$$\varepsilon = - \frac{\Delta\phi_B}{\Delta t} \hspace{1 em }[V]$$
+$$\varepsilon = - \frac{0.45 - 2.66 }{8.3s - 0} \hspace{1 em }[V]$$
+$$\varepsilon = - \frac{-2.21}{8.3s - 0} \hspace{1 em }[V]$$
+$$\varepsilon = 0.27 \hspace{1 em }[V]$$
+
+# Gracias por su atención
